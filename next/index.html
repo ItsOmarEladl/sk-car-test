@@ -1155,9 +1155,9 @@ const Q2=[['way','wy','لم أستلمها بعد','I don\'t have it yet','لم 
 const stK=()=>C.st==='new'?C.age:C.st;
 /* key, icon, answer, short name, the tag on the car, what it means for the plan, what we look at on his own car */
 const QD=[['hw','road','شارع الشيخ زايد والطرق السريعة','Sheikh Zayed Road and highways','طرق سريعة','Highway','حصى الطريق','Road stones','المقدمة تحتاج فيلماً أسمك، لأن الحصى يصلها بسرعة عالية.','The front needs a thicker film, because stones reach it at speed.','حافة غطاء المحرك: هل فيها نقاط وصلت إلى المعدن؟','The bonnet edge: are there chips down to the metal?'],
-['des','dune','الصحراء والطرق الترابية','The desert and gravel roads','البر','Desert','رمل وحصى','Sand and gravel','الرمل والحصى يضربان المقدمة أولاً. نبدأ منها.','Sand and gravel hit the front first. So we start there.','أطراف الصدام: هل ترك الرمل أثراً عليها؟','The bumper corners: has the sand left its mark?'],
+['des','dune','الصحراء والطرق الترابية','The desert and gravel roads','الصحراء','Desert','رمل وحصى','Sand and gravel','الرمل والحصى يضربان المقدمة أولاً. نبدأ منها.','Sand and gravel hit the front first. So we start there.','أطراف الصدام: هل ترك الرمل أثراً عليها؟','The bumper corners: has the sand left its mark?'],
 ['sun','sun','في الخارج، تحت الشمس','Outside, in the sun','في الشمس','In the sun','الشمس','Sun','السقف وغطاء المحرك يتلقيان الشمس قبل غيرهما. يجب أن يكونا ضمن الخطة.','The roof and bonnet take the sun first, so they belong in the plan.','السقف: هل ما زال لونه مثل لون الأبواب؟','The roof: is it still the same colour as the doors?'],
-['mall','mall','موقف المول أو العمل','A mall or office car park','باركن','Car park','الباركن','Car park','الأبواب تتلقى ضربات المواقف. والخفيف منها يختفي من الفيلم مع الحرارة.','The doors take the car park knocks. Light ones fade from the film with heat.','حواف الأبواب: هل فيها ضربة يجب إصلاحها قبل الفيلم؟','The door edges: is there a knock to repair before the film?'],
+['mall','mall','موقف المول أو العمل','A mall or office car park','المواقف','Car park','الباركن','Car park','الأبواب تتلقى ضربات المواقف. والخفيف منها يختفي من الفيلم مع الحرارة.','The doors take the car park knocks. Light ones fade from the film with heat.','حواف الأبواب: هل فيها ضربة يجب إصلاحها قبل الفيلم؟','The door edges: is there a knock to repair before the film?'],
 ['city','city','مشاوير داخل المدينة','Trips inside the city','المدينة','City','زحام المدينة','City traffic','الحصى أقل، لكن المقدمة تبقى أول مكان يتأثر.','Fewer stones, but the front still gets marked first.','الصدام: هل الآثار في الصبغ، أم على السطح فقط؟','The bumper: are its marks in the paint, or only on the surface?'],
 ['gar','gar','كراج مغلق','A closed garage','كراج','Garage','','','الشمس ليست مشكلتك الأولى، فلا نحتاج أن نغطي كل السيارة.','The sun is not your first problem, so we don\'t have to cover everything.','','']];
 const yrT=n=>n>15?A('لا أنوي بيعها','I\'m not selling it'):A(n===1?'سنة وحدة':n===2?'سنتين':n+(n<11?' سنين':' سنة'),`${n} year${n>1?'s':''}`);
@@ -1489,6 +1489,7 @@ function popUp(){if(!PPK||PPX[PPK])return;const o=$('#bpop'),bz=popBusy();if(o){
 addEventListener('scroll',()=>{if(!PPK)return;if(!PPD&&PG==='x'&&(scrollY+innerHeight/2)/R.scrollHeight>.5)PPD=1;popUp()},{passive:true});
 /* in the test it shows once, over the empty top of the car picture, when he starts the third question */
 function popT(n){if(n==='rep'||n==='bk')return popOff();if(PPK!=='test')popAt('test');if(n==='st'&&!PPX.test)setTimeout(()=>{if(PPK==='test'&&C.n==='st'&&!vOf()){PPD=1;popUp();$('#bpop')?.classList.add('ztp')}},1400);else popUp()}
+document.addEventListener('click',e=>{if(PPK==='test'&&$('#bpop')&&e.target.closest('#pnl button')){popX('test');popOff();PPK='test'}},true);
 
 /* ===== Steel Plus, the new idea: one stone he remembers. He hits the car himself, then does it again with film on. Numbers last ===== */
 let SGX=null;
