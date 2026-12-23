@@ -528,7 +528,7 @@ const wide=()=>innerWidth>=900,ltr=()=>R.dir==='ltr';
 /* the photo stands on the car's side; its own sky and road carry on under the words */
 const HAZ={street:'232,224,206',road:'214,230,232',sun:'224,226,220'};
 /* a tall photo for a phone, a wide one of the same hour for a big screen */
-const isW=(W,H)=>W>H*1.25,WTY={street:.93,road:.86,sun:.86,wash:.9,night:.86};
+const isW=(W,H)=>W>H*1.25,WTY={street:.93,road:.9,sun:.86,wash:.9,night:.86};
 const bgc=(n,W,H,q)=>{const b=BG[n],wd=isW(W,H),im=wd?b.iw:b.im,c=mk(W*q,H*q),x=c.getContext('2d');if(!im)return bgL(n,wd),c;x.scale(q,q);x.imageSmoothingQuality='high';const T=H*.91,ty=wd?WTY[n]:b.ty,k=Math.max(W/im.width,T/(ty*im.height)),w=im.width*k,h=im.height*k,y=T-ty*h,z=HAZ[n];
  if(y+h<H)x.drawImage(im,0,im.height*.985,im.width,im.height*.015,0,y+h-2,W,H-y-h+2);x.drawImage(im,-(w-W)*(wd?.5:b.fx),y,w,h);
  if(z){let g;if(wd){const L=ltr();g=x.createLinearGradient(L?0:W,0,L?W*.62:W*.38,0);g.addColorStop(0,`rgba(${z},.82)`);g.addColorStop(.45,`rgba(${z},.6)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}else{g=x.createLinearGradient(0,0,0,H*.44);g.addColorStop(0,`rgba(${z},.86)`);g.addColorStop(.52,`rgba(${z},.72)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.44)}}
