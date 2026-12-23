@@ -87,6 +87,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:0}
 .bar .xm{min-width:44px;min-height:44px;justify-content:center}.bar .xm span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bar .xm[aria-pressed=true]{color:#c00030}.cal{width:100%}
 @media(min-width:900px){.flm .wrd h1{font-size:76px}.flm .pnl{min-height:120px}.one1{width:340px!important;margin:0}.flm .rw{align-items:center}.flm .ops{margin:0;min-width:420px;grid-template-columns:repeat(3,1fr)}.flm .sws{margin:0}.vis .tl b{font-size:34px}.vis .tl li{grid-template-columns:110px 1fr}}
 @media(max-width:899px){.bar{gap:10px}.bar .xm{margin-inline-start:auto}.bar .lan{margin-inline-start:0}}
+@media(min-width:900px){#top{background:var(--panel);color:var(--ink)}.bar{max-width:none;padding:12px 40px}.lgw .lb,[data-dk="1"] .lgw .lb{display:block}.lgw .lw,[data-dk="1"] .lgw .lw{display:none}.wrd{top:118px}.hs h1{top:124px}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -546,8 +547,8 @@ function Ride(cv){const s=Stage(cv,{by:.91});let cur=null,old=null,t0=0;const ca
  /* the shadow follows the line the tyres really stand on, not a flat oval */
  const shade=d=>{if(d.shc)return d.shc;const q=.16,W=Math.round(d.w*q),H=Math.round(d.h*q),P=[];for(let i=0;i<=60;i++){const X=Math.min(d.w-1,Math.round(i/60*(d.w-1)));for(let Y=d.h-1;Y>=0;Y--)if(d.A[(Y*d.w+X)*4+3]>160){P.push([X*q,Y*q]);break}}
   const h=[];for(const p of P){while(h.length>1){const[a,b]=[h[h.length-2],h[h.length-1]];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>=0)h.pop();else break}h.push(p)}
-  const c=mk(W+80,H+80),y=c.getContext('2d');y.translate(40,40);const L=h[0],Z=h[h.length-1];for(const[g,o]of[[13,.07],[10,.09],[7,.13],[4.5,.18],[2.5,.26],[1,.4]]){y.globalAlpha=o;y.beginPath();y.moveTo(L[0]-g*1.5,L[1]-H*.03);h.forEach((p,i)=>y.lineTo(p[0]+(i/(h.length-1)-.5)*g*2,p[1]+g*.62-1));y.lineTo(Z[0]+g*1.5,Z[1]-H*.03);y.lineTo(Z[0]-W*.06,Z[1]-H*.24);y.lineTo(L[0]+W*.06,L[1]-H*.2);y.closePath();y.lineJoin='round';y.fill()}
-  const f=mk(Math.ceil(c.width/3),Math.ceil(c.height/3)),z=f.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(c,0,0,f.width,f.height);return d.shc=[f,40/W,40/H,(W+80)/W,(H+80)/H]};
+  const c=mk(W+120,H+120),y=c.getContext('2d');y.translate(60,60);const L=h[0],Z=h[h.length-1];for(const[g,o]of[[24,.07],[18,.08],[13,.09],[10,.09],[7,.13],[4.5,.18],[2.5,.26],[1,.4]]){y.globalAlpha=o;y.beginPath();y.moveTo(L[0]-g*1.5,L[1]-H*.03);h.forEach((p,i)=>y.lineTo(p[0]+(i/(h.length-1)-.5)*g*2,p[1]+g*.62-1));y.lineTo(Z[0]+g*1.5,Z[1]-H*.03);y.lineTo(Z[0]-W*.06,Z[1]-H*.24);y.lineTo(L[0]+W*.06,L[1]-H*.2);y.closePath();y.lineJoin='round';y.fill()}
+  const f=mk(Math.ceil(c.width/3),Math.ceil(c.height/3)),z=f.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(c,0,0,f.width,f.height);return d.shc=[f,60/W,60/H,(W+120)/W,(H+120)/H]};
  s.shd=(x,X,Y,w,h)=>{const[c,u,v,W,H]=shade(s.d);x.globalAlpha=.92;x.imageSmoothingQuality='high';x.drawImage(c,X-u*w,Y-v*h,W*w,H*h);x.globalAlpha=1};
  const p=e=>{const r=cv.getBoundingClientRect();s.torch=[e.clientX-r.left,e.clientY-r.top];s.tch?.()};cv.addEventListener('pointermove',e=>{if(s.mode==='torch')p(e)});cv.addEventListener('pointerdown',e=>{if(s.mode==='torch')p(e)});
  return s}
