@@ -1660,7 +1660,8 @@ const nz=(w,h,sx,sy,r)=>{const gw=Math.ceil(w/sx)+2,g=[...Array(gw*(Math.ceil(h/
 /* water as one surface: drops add up to a height, the height bends the photo under it and catches the light */
 const Wat=(im,b,W,H)=>{const q=Math.min(.7,430/Math.max(W,H*.75)),w=W*q|0,h=H*q|0,s=mk(w,h),y=s.getContext('2d',{willReadFrequently:true});y.drawImage(im,b[0]*q,b[1]*q,b[2]*q,b[3]*q);const P=y.getImageData(0,0,w,h).data,Z=new Float32Array(w*h),o=mk(w,h),z=o.getContext('2d'),I=z.createImageData(w,h),D=I.data;
  return(L,x,cer)=>{Z.fill(0);D.fill(0);for(const d of L){const R0=d.r*q,X=d.x*q,Y=d.y*q,l=d.k||1,x0=Math.max(1,X-R0|0),x1=Math.min(w-2,X+R0+1|0),y0=Math.max(1,Y-R0*l|0),y1=Math.min(h-2,Y+R0*l+1|0);for(let j=y0;j<=y1;j++){const e=(j-Y)/(R0*l),ee=e*e;for(let i=x0;i<=x1;i++){const u=(i-X)/R0,v=1-u*u-ee;if(v>0)Z[j*w+i]+=v*v*d.a}}}
-  for(let j=2;j<h-2;j++)for(let i=2;i<w-2;i++){const n=j*w+i,v=Z[n];if(v<.2)continue;const c=cer(i/q),nx=Math.min(2,Math.max(-2,Z[n-1]-Z[n+1]))*(c?1:3),ny=Math.min(2,Math.max(-2,Z[n-w]-Z[n+w]))*(c?1:3),sx=Math.min(w-1,Math.max(0,i+nx*(c?16:9)|0)),sy=Math.min(h-1,Math.max(0,j+ny*(c?16:9)|0)),m=(sy*w+sx)*4,k=n*4,g=-nx*.55-ny*.8,sh=c?(g>0?g*110:g*150):(g>0?g*170:g*150),sp=g>.34&&v>.3?(g-.34)*(c?900:320):0,ba=c?4:20;D[k]=P[m]+sh+sp+ba;D[k+1]=P[m+1]+sh+sp+ba;D[k+2]=P[m+2]+sh+sp+ba+3;D[k+3]=Math.min(1,(v-.2)*7)*255}
+  for(let i=0;i<w;i++)if(!cer(i/q))for(let j=0,n=i;j<h;j++,n+=w)if(Z[n])Z[n]=1-Math.exp(-1.9*Z[n]);
+  for(let j=2;j<h-2;j++)for(let i=2;i<w-2;i++){const n=j*w+i,v=Z[n];if(v<.2)continue;const c=cer(i/q),nx=Math.min(2,Math.max(-2,Z[n-1]-Z[n+1]))*(c?1:2.4),ny=Math.min(2,Math.max(-2,Z[n-w]-Z[n+w]))*(c?1:2.4),sx=Math.min(w-1,Math.max(0,i+nx*(c?16:9)|0)),sy=Math.min(h-1,Math.max(0,j+ny*(c?16:9)|0)),m=(sy*w+sx)*4,k=n*4,g=-nx*.55-ny*.8,sh=c?(g>0?g*110:g*150):(g>0?g*170:g*150),sp=g>.34&&v>.3?(g-.34)*(c?900:320):0,ba=c?4:20;D[k]=P[m]+sh+sp+ba;D[k+1]=P[m+1]+sh+sp+ba;D[k+2]=P[m+2]+sh+sp+ba+3;D[k+3]=Math.min(1,(v-.2)*7)*255}
   z.putImageData(I,0,0);x.imageSmoothingQuality='high';x.drawImage(o,0,0,W,H)}};
 const fAlt={co:['تريد لونك كما هو؟ شاهد الأفلام الشفافة.','Want to keep your colour? Look at the clear films.','ug'],wi:['والحصى على غطاء المحرك؟ شاهد Steel.','And stones on the bonnet? Look at Steel.','st'],ce:['الحصى يقلقك أكثر من الغسيل؟ شاهد Steel.','Stones worry you more than washing? Look at Steel.','st']};
 
@@ -1742,7 +1743,7 @@ m:()=>{const g=$('#fz'),cap=$('.fzc',g),r=rng(77);let D=[],T=null,said=0,wet=0,f
   for(const d of D){const c=cer(d.x);if(c){d.v+=dt*(18+d.r*d.r*5)*d.s;d.y+=d.v*dt;d.k=Math.min(1.7,1+d.v*.0016)}else{d.v=Math.min(9,d.v+dt*3*d.s);d.y+=d.v*dt;d.l-=dt*.03}}D=D.filter(d=>d.y<H*1.02&&d.l>0);
   T(D,x,cer);
   x.fillStyle='#ffffffc0';x.fillRect(mid-.75,0,1.5,H*.78);
-  if(wet>1.3&&!said){said=1;setTimeout(()=>{if(g.isConnected)cap.innerHTML=fSay(A('هنا نزل الماء. وهناك بقي.','Here the water left. There it stayed.'),A('الماء الذي يجف على السيارة يترك بقعاً. لذلك الأسهل أن ينزل.','Water that dries on a car leaves spots. So it is easier when it leaves.'),'#ce',A('رسم توضيحي للماء، على صورة سيارة من أعمالنا.','The water is an illustration, on a photo of a car we worked on.'))},900)}})}};
+  if(wet>1.3&&!said){said=1;setTimeout(()=>{if(g.isConnected)cap.innerHTML=fSay(A('مع السيراميك نزل الماء. وبدونه بقي.','With ceramic, the water left. Without it, it stayed.'),A('الماء الذي يجف على السيارة يترك بقعاً. لذلك الأسهل أن ينزل.','Water that dries on a car leaves spots. So it is easier when it leaves.'),'#ce',A('رسم توضيحي للماء، على صورة سيارة من أعمالنا.','The water is an illustration, on a photo of a car we worked on.'))},900)}})}};
 
 for(const k in F2)XM['film-'+k]=()=>F2[k].m();
 XV.film=k=>`<div class="f2">${F2[k].h()}</div>`;
