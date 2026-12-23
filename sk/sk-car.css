@@ -1,0 +1,44 @@
+/* Supa Koto real car. Everything is under .skc, so nothing else on the site changes. Colours can be set from outside with the --skc variables. */
+.skc{--skc-bg:#0a0c11;--skc-up:#141822;--skc-ink:#f3f4f6;--skc-mut:#aab1bf;--skc-red:#d3122f;--skc-ln:#2a3040;color:var(--skc-ink);font:16px/1.6 Alexandria,system-ui,sans-serif;text-align:start}
+.skc,.skc *{box-sizing:border-box;min-width:0}.skc [hidden]{display:none!important}
+.skc button{font:inherit;color:inherit;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.skc :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.skc-stage{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;aspect-ratio:1280/883;background:#0d1016;direction:ltr}
+.skc-stage::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(transparent,var(--skc-bg));pointer-events:none}
+.skc-zoom{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.skc-car{position:absolute;inset:0;opacity:0;transition:opacity .35s}.skc-car.on{opacity:1}
+/* the room starts dark while the light gets ready */
+.skc-car img{transition:filter .4s}.skc-wait .skc-car img{filter:brightness(.42)}
+.skc-zoom canvas,.skc-zoom img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.skc-pins{position:absolute;inset:0}
+.skc-pins button{position:absolute;width:44px;height:44px;margin:-22px;background:none;border:0;padding:0;display:grid;place-items:center}
+.skc-pins i{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--skc-red);box-shadow:0 0 0 3px #0005}
+.skc-in .skc-pins button:not([aria-pressed=true]),.skc-in .skc-hint{display:none}.skc-in .skc-pins i{transform:scale(.55)}
+.skc-hint{position:absolute;inset:auto 0 12px;margin:0;padding:0 16px;text-align:center;z-index:2;font-size:14px;font-weight:600;text-shadow:0 1px 6px #000,0 0 2px #000;pointer-events:none}
+.skc-ctl{padding:4px 16px 20px;background:var(--skc-bg)}
+.skc-title{font-size:24px;line-height:1.3;font-weight:800;margin:6px 0 12px;color:inherit}
+.skc-cols{margin-top:14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.skc-cols button{aspect-ratio:1;border:0;border-radius:50%;padding:0;width:100%;max-width:52px;position:relative}
+.skc-cols button::before{content:"";position:absolute;inset:-4px -1px}
+/* swatches are lit like small curved pieces of paint, in the finish he picked */
+.skc-sw{background-color:var(--c,#1b1c1e)}
+.skc-sw.gloss{background-image:radial-gradient(ellipse 26% 11% at 40% 24%,#fff 60%,#fff0 100%),radial-gradient(circle at 38% 26%,#ffffff59,#fff0 48%),radial-gradient(circle at 60% 88%,#0009,#0000 62%)}
+.skc-sw.matte{background-image:linear-gradient(165deg,#ffffff30,#ffffff0d 45%,#0005)}
+.skc-cols [aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.skc-fins{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.skc-fins button{min-height:54px;background:var(--skc-up);border:1px solid var(--skc-ln);border-radius:0;display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600;padding:4px}
+.skc-fins [aria-pressed=true]{background:#f3f4f6;color:#0a0c11;border-color:#f3f4f6}
+.skc-fins i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0004}
+.skc-say{margin:14px 0 0;min-height:29px;font-size:18px;font-weight:600}
+.skc-films{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.skc-films button{padding:0;background:var(--skc-up);border:1px solid var(--skc-ln);border-radius:0;display:flex;flex-direction:column}
+.skc-films img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.skc-films span{display:grid;place-items:center;min-height:44px;padding:2px;font-weight:600;font-size:15px;line-height:1.2;width:100%}
+.skc-films [aria-pressed=true]{border-color:#f3f4f6;outline:2px solid #f3f4f6}.skc-films [aria-pressed=true] span{background:#f3f4f6;color:#0a0c11}
+.skc-about{margin:12px 0 0;min-height:78px}
+.skc-note{margin:12px 0 0;font-size:14px;color:var(--skc-mut)}
+.skc-card p{margin:0 0 10px}.skc-card .skc-do{font-weight:600;font-size:18px}.skc-card .skc-lim{color:var(--skc-mut)}
+.skc-back{background:none;border:0;padding:10px 0;min-height:44px}.skc .skc-back{color:var(--skc-mut);text-decoration:underline;text-underline-offset:4px}
+.skc-next{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;background:var(--skc-red);border:0;font-weight:600;transform:skewX(-8deg)}.skc-next span{transform:skewX(8deg);display:block}
+@media(min-width:900px){.skc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}.skc-title{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.skc-zoom,.skc-car,.skc-car img{transition:none}}
