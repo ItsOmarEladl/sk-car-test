@@ -527,17 +527,18 @@ const BG={street:{sx:.44,hz:.6,ty:.83,fx:.88,gr:'#46453c',wk:'#10252b',gd:['rgba
 const wide=()=>innerWidth>=900,ltr=()=>R.dir==='ltr';
 /* the photo stands on the car's side; its own sky and road carry on under the words */
 const HAZ={street:'232,224,206',road:'214,230,232',sun:'224,226,220'};
-const bgc=(...a)=>{const c=bgc0(...a),z=HAZ[a[0]];if(z){const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,a[2]*.44);g.addColorStop(0,`rgba(${z},.86)`);g.addColorStop(.52,`rgba(${z},.72)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,a[1],a[2]*.44)}return c};
-const bgc0=(n,W,H,q)=>{const b=BG[n],im=b.im,T=H*.91,wd=W>H*1.25,c=mk(W*q,H*q),x=c.getContext('2d');x.scale(q,q);x.imageSmoothingQuality='high';const iw=im.width,ih=im.height,ww=wd?W*.74:W,k=Math.max(ww/iw,T/(b.ty*ih)),w=iw*k,h=ih*k,y=T-b.ty*h;
- if(!wd){if(y+h<H)x.drawImage(im,0,ih*.985,iw,ih*.015,0,y+h-2,W,H-y-h+2);x.drawImage(im,-(w-ww)*b.fx,y,w,h);return c}
- const L=ltr(),s=mk(1,40),z=s.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(im,iw*b.sx,0,iw*.12,ih,0,0,1,40);x.drawImage(s,0,1,1,38,0,y,W,h);
- const p=mk(ww*q,H*q),g=p.getContext('2d');g.scale(q,q);g.imageSmoothingQuality='high';if(y+h<H)g.drawImage(im,0,ih*.985,iw,ih*.015,0,y+h-2,ww,H-y-h+2);g.drawImage(im,-(w-ww)*b.fx,y,w,h);g.globalCompositeOperation='destination-in';const m=g.createLinearGradient(L?0:ww,0,L?ww*.42:ww*.58,0);m.addColorStop(0,'#0000');m.addColorStop(.35,'#0003');m.addColorStop(1,'#000');g.fillStyle=m;g.fillRect(0,0,ww,H);x.drawImage(p,L?W-ww:0,0,ww,H);return c};
-const bgL=n=>BG[n].im?Promise.resolve():pic(UR(`b/${n}.webp`)).then(i=>{BG[n].im=i});
+/* a tall photo for a phone, a wide one of the same hour for a big screen */
+const isW=(W,H)=>W>H*1.25,WTY={street:.93,road:.86,sun:.86,wash:.9,night:.86};
+const bgc=(n,W,H,q)=>{const b=BG[n],wd=isW(W,H),im=wd?b.iw:b.im,c=mk(W*q,H*q),x=c.getContext('2d');if(!im)return bgL(n,wd),c;x.scale(q,q);x.imageSmoothingQuality='high';const T=H*.91,ty=wd?WTY[n]:b.ty,k=Math.max(W/im.width,T/(ty*im.height)),w=im.width*k,h=im.height*k,y=T-ty*h,z=HAZ[n];
+ if(y+h<H)x.drawImage(im,0,im.height*.985,im.width,im.height*.015,0,y+h-2,W,H-y-h+2);x.drawImage(im,-(w-W)*(wd?.5:b.fx),y,w,h);
+ if(z){let g;if(wd){const L=ltr();g=x.createLinearGradient(L?0:W,0,L?W*.62:W*.38,0);g.addColorStop(0,`rgba(${z},.82)`);g.addColorStop(.45,`rgba(${z},.6)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)}else{g=x.createLinearGradient(0,0,0,H*.44);g.addColorStop(0,`rgba(${z},.86)`);g.addColorStop(.52,`rgba(${z},.72)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.44)}}
+ else if(wd){const L=ltr(),g=x.createLinearGradient(L?0:W,0,L?W*.6:W*.4,0);g.addColorStop(0,'#0008');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,H)}return c};
+const bgL=(n,wd=isW(innerWidth,innerHeight*.75))=>{const k=wd?'iw':'im',b=BG[n];return b[k]?Promise.resolve():pic(UR(`b/${n}${wd?'_w':''}.webp`)).then(i=>{b[k]=i;BGV++})};let BGV=0;
 /* the car on that ground */
 function Ride(cv){const s=Stage(cv,{by:.91});let cur=null,old=null,t0=0;const cache2={};s.cy0=.7;
  s.bb=()=>{const W=cv._w,H=cv._h,a=s.d.w/s.d.h,wd=W>H*1.25,w=wd?Math.min(W*.5,H*.6*a,820):Math.min(W*.95,H*.44*a),h=w/a,cx=wd?W*(ltr()?.7:.3):W/2;return[cx-w/2,H*.93-h,w,h]};
  s.cx0=()=>cv._w*(cv._w>cv._h*1.25?(ltr()?.68:.32):.5);
- const get=n=>{const k=[n,cv._w,cv._h,cv._q,R.dir].join();if(cache2.k!==[cv._w,cv._h,cv._q,R.dir].join()){for(const q in cache2)delete cache2[q];cache2.k=[cv._w,cv._h,cv._q,R.dir].join()}return cache2[k]||(cache2[k]=bgc(n,cv._w,cv._h,Math.min(cv._q,1.6)))};
+ const get=n=>{const v=[cv._w,cv._h,cv._q,R.dir,BGV].join(),k=n+v;if(cache2.k!==v){for(const q in cache2)delete cache2[q];cache2.k=v}return cache2[k]||(cache2[k]=bgc(n,cv._w,cv._h,Math.min(cv._q,1.6)))};
  s.pb=(x,W,H,t,tor)=>{if(!cur)return;const e=MO?cl((t-t0)/.6):1,draw=(n,a)=>{x.globalAlpha=a;x.drawImage(get(n),0,0,W,H);x.globalAlpha=1};x.save();if(s.ready&&s.ck>.001){const b=s.bb(),c=s.box(),z=1+(c[2]/b[2]-1)*.6;const ox=b[0]+b[2]*s.cu,oy=b[1]+b[3]*s.cv;x.translate(ox,oy);x.scale(z,z);x.translate(-ox,-oy)}
   if(e<1&&old)draw(old,1);draw(cur,e);x.restore();if(tor){x.fillStyle='rgba(6,4,1,.55)';x.fillRect(0,0,W,H)}};
  s.gd=(lx,W,H)=>{if(!cur)return;const g=lx.createLinearGradient(0,0,0,H),d=BG[cur].gd;g.addColorStop(0,d[0]);g.addColorStop(1,d[1]);lx.fillStyle=g;lx.fillRect(0,0,W,H)};
