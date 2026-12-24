@@ -220,8 +220,11 @@ html[data-lab] #bpop{border-radius:4px}
 @media(prefers-reduced-motion:reduce){.slw{transition:none}}
 /* the first door */
 .wl2{background:#060c0f;color:#f3f1ec}.wl2>img{opacity:.55;object-position:30% 50%}.wl2:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#060c0fcc,#060c0f33 45%,#060c0f 88%)}.wl2>div{z-index:2}.wl2 p{color:#f3f1ec;font-weight:300}.wl2 .btn{border-radius:4px;background:var(--red);color:#fff}.wl2 .btn+.btn{background:#f3f1ec;color:#10252b}
-.lab[data-s=home] .wrd h1>span{display:block;text-wrap:balance}
-@media(min-width:900px){html[data-lab] #top{background:none;color:#fff}html[data-lab] #top .lgw .lb{display:none}html[data-lab] #top .lgw .lw{display:block}html[data-lab] #top .bar{padding-inline:max(48px,calc((100vw - 1320px)/2))}.lab[data-s=home] .wrd h1,[lang=ar] .lab[data-s=home] .wrd h1{font-size:clamp(46px,4.3vw,64px);max-width:min(44vw,600px)}.lab .pks{max-width:520px}}
+.lab[data-s=home] .wrd h1>span{display:block;text-wrap:pretty}
+@media(min-width:900px){html[data-lab] #top{background:none;color:#fff}html[data-lab] #top .lgw .lb{display:none}html[data-lab] #top .lgw .lw{display:block}html[data-lab] #top .bar{padding-inline:max(48px,calc((100vw - 1320px)/2))}.lab[data-s=home] .wrd h1,[lang=ar] .lab[data-s=home] .wrd h1{font-size:clamp(44px,3.9vw,58px);max-width:min(44vw,620px)}.lab .pks{max-width:520px}}
+@media(min-width:900px){.lab .pin{height:auto}.lab .pin>.act{margin-top:24px}.lab .tru{margin-top:14px}[lang=en] .lab[data-s=home] .wrd h1{max-width:min(40vw,540px)}}
+.lab .fmb b{display:block;color:var(--ch);font-weight:500}
+@media(min-width:900px){.slw{inset-inline:auto 7%;width:46%;top:9%;height:35%}.slw.duo{inset-inline:auto 5%;width:50%}.slb{overflow:visible}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -814,7 +817,7 @@ const bgLab=(n,W,H,q,gy)=>{const b=BG[n],wd=isW(W,H),im=wd?b.iw:b.im,c=mk(W*q,H*
  x.globalCompositeOperation='multiply';x.fillStyle=m;x.fillRect(0,0,W,H);x.globalCompositeOperation='screen';const cx=wd?W*(ltr()?.68:.32):W/2,cy=T-H*.13;let r=x.createRadialGradient(cx,cy,0,cx,cy,Math.min(W*.8,H*.5));r.addColorStop(0,`rgba(${g},${ga})`);r.addColorStop(1,`rgba(${g},0)`);x.fillStyle=r;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
  r=x.createLinearGradient(0,0,0,T);r.addColorStop(0,`rgba(${FLR},.92)`);r.addColorStop(.45,`rgba(${FLR},.58)`);r.addColorStop(1,`rgba(${FLR},0)`);x.fillStyle=r;x.fillRect(0,0,W,T);
  if(wd){r=x.createLinearGradient(ltr()?0:W,0,ltr()?W*.62:W*.38,0);r.addColorStop(0,`rgba(${FLR},.86)`);r.addColorStop(1,`rgba(${FLR},0)`);x.fillStyle=r;x.fillRect(0,0,W,H)}
- r=x.createLinearGradient(0,T,0,Math.min(H,T+H*.15));r.addColorStop(0,`rgba(${FLR},.1)`);r.addColorStop(.3,`rgba(${FLR},.62)`);r.addColorStop(1,`rgb(${FLR})`);x.fillStyle=r;x.fillRect(0,T,W,H-T);return c};
+ r=x.createLinearGradient(0,T,0,Math.min(H,y+h<H?y+h-3:H,T+H*.17));r.addColorStop(0,`rgba(${FLR},.1)`);r.addColorStop(.3,`rgba(${FLR},.62)`);r.addColorStop(1,`rgb(${FLR})`);x.fillStyle=r;x.fillRect(0,T,W,H-T);return c};
 /* a weak film getting old on his own car: the colour turns, dirt sits in the edges, it cracks on top */
 const oldM=s=>{const d=s.d;if(d.chm)return d.chm;const W=Math.round(Math.min(820,d.w)),H=Math.round(W*d.h/d.w),M=d.mkc||(d.mkc=maskOf(d)),r=rng(29),C2=()=>{const c=mk(W,H);return[c,c.getContext('2d')]},keep=y=>{y.globalCompositeOperation='destination-in';y.drawImage(M,0,0,W,H)};
  const[a,y]=C2();y.fillStyle='#f0e2b8';y.fillRect(0,0,W,H);for(let i=0;i<90;i++){const X=r()*W,Y=r()*H,R0=W*(.02+r()*.1),g=y.createRadialGradient(X,Y,0,X,Y,R0);const c=i%3?'201,150,62':'255,248,222';g.addColorStop(0,`rgba(${c},${.12+r()*.26})`);g.addColorStop(1,`rgba(${c},0)`);y.fillStyle=g;y.save();y.translate(0,Y);y.scale(1,.55);y.translate(0,-Y);y.fillRect(0,-H,W,H*4);y.restore()}{const g=y.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,'rgba(206,150,58,.5)');g.addColorStop(1,'rgba(206,150,58,0)');y.fillStyle=g;y.fillRect(0,0,W,H)}keep(y);
@@ -869,7 +872,7 @@ function hour(i){const h=HR[i],me=++rn;C.far=Math.max(C.far||0,i);DI=i;save();co
  const pick=v=>{const o=h.o.find(q=>String(q[0])===v);dy[h.id]=o[0];put2(h.id,o[0]);save();if(h.id==='next')return sBack(o,ok);
   const x=`<button class="bck" id="ed">${A('غيّر','Change')}</button>`,nx=t=>next(t,0,x);let mid='';
   if(h.id==='sun')mid=`<div class="tm"><input type="range" id="tm" min="0" max="100" value="0" aria-label="${A('من اليوم الأول إلى السنوات القادمة','From day one to the years ahead')}"><span><b>${A('اليوم الأول','Day one')}</b><b>${A('بعد سنوات','Years later')}</b></span></div>`;
-  pan(`${rail(i)}<p class="ans">${A(...o[3])}</p>${mid}${h.id==='sun'?`<div class="act">${`<button class="btn" id="nx">${A(...h.n)}</button>`}${fmb('alfa')}</div>`:nx(A(...h.n))}`);$('#nx').onclick=()=>i===7?toPlan():hour(i+1);const ed=$('#ed');if(ed)ed.onclick=()=>hour(i);
+  pan(`${rail(i)}<p class="ans">${A(...o[3])}</p>${mid}${h.id==='sun'?`<div class="act">${`<button class="btn" id="nx">${A(...h.n)}</button>`}${fmb('alfa').replace(EF.alfa[ltr()?3:2],`<b>${A('حدث فعلاً','A real case')}</b> $&`)}</div>`:nx(A(...h.n))}`);$('#nx').onclick=()=>i===7?toPlan():hour(i+1);const ed=$('#ed');if(ed)ed.onclick=()=>hour(i);
   if(h.id==='road'){RD.go('road');later(()=>{RD.shake=1;ease({marks:.55},700)},420);later(()=>RD.go(''),1500);later(()=>{const[u]=slab(['stone_c']);run(u);say2(CAP())},900)}
   if(h.id==='sun'){const[u]=slab(['sun_c']),r=$('#tm'),set=()=>{const k=r.value/100;RD.yel=k;RD.marks=.55;if(u.duration)u.currentTime=Math.min(u.duration-.04,k*u.duration);r.style.setProperty('--k',r.value+'%')};say2(CAP());let hand=0;r.oninput=()=>{hand=1;set()};until(3400,k=>{if(ok()&&!hand){r.value=io3(k)*100;set()}})}
   if(h.id==='wash'){const[u]=slab(['wash_c']);say2(CAP());RD.tch=()=>{RD.hand=1};later(()=>run(u),500)}
