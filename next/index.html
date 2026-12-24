@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><base href="/"><meta charset="utf-8"><title>Supa Koto UAE | One day in Dubai with your car</title>
 <meta name="description" content="Type your car and follow it through one day in Dubai. See what the road, the sun and the wash do to its paint, and which Japanese protection film suits it."><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d9d6cd">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="b/street.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="b/street.webp?v=3">
 <style>:root{--ink:#10252b;--sub:#3c5157;--paper:#e9ecea;--panel:#f6f7f5;--line:#c9d0ce;--red:#c00030;--night:#0c1a2b;--sand:#d9b98a;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--pad:max(20px,env(safe-area-inset-left));--f:'Archivo','Readex Pro',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;background:var(--paper)}
 body{font:400 17px/1.5 var(--f);font-stretch:108%;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
@@ -543,7 +543,7 @@ const bgc=(n,W,H,q)=>{const b=BG[n],wd=isW(W,H),im=wd?b.iw:b.im,c=mk(W*q,H*q),x=
  if(y+h<H)x.drawImage(im,0,im.height*.985,im.width,im.height*.015,0,y+h-2,W,H-y-h+2);x.drawImage(im,-(w-W)*(wd?.5:b.fx),y,w,h);
  if(z){let g;if(wd){const L=ltr();g=x.createLinearGradient(L?0:W,0,L?W*.6:W*.4,0);g.addColorStop(0,`rgba(${z},.82)`);g.addColorStop(.45,`rgba(${z},.6)`);g.addColorStop(1,`rgba(${z},0)`);const hz=mk(W/2,H/2),v=hz.getContext('2d');v.scale(.5,.5);v.fillStyle=g;v.fillRect(0,0,W,H);v.globalCompositeOperation='destination-in';const d=v.createLinearGradient(0,H*.5,0,H*.86);d.addColorStop(0,'#000');d.addColorStop(1,'#0000');v.fillStyle=d;v.fillRect(0,0,W,H);x.drawImage(hz,0,0,W,H)}else{g=x.createLinearGradient(0,0,0,H*.44);g.addColorStop(0,`rgba(${z},.86)`);g.addColorStop(.52,`rgba(${z},.72)`);g.addColorStop(1,`rgba(${z},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.44)}}
  else if(wd){const L=ltr(),g=x.createLinearGradient(L?0:W,0,L?W*.6:W*.4,0);g.addColorStop(0,'#0008');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,H)}return c};
-const bgL=(n,wd=isW(innerWidth,innerHeight*.75))=>{const k=wd?'iw':'im',b=BG[n];return b[k]?Promise.resolve():pic(UR(`b/${n}${wd?'_w':''}.webp`)).then(i=>{b[k]=i;BGV++})};let BGV=0;
+const bgL=(n,wd=isW(innerWidth,innerHeight*.75))=>{const k=wd?'iw':'im',b=BG[n];return b[k]?Promise.resolve():pic(UR(`b/${n}${wd?'_w':''}.webp?v=3`)).then(i=>{b[k]=i;BGV++})};let BGV=0;
 /* the car on that ground */
 function Ride(cv){const s=Stage(cv,{by:.91});let cur=null,old=null,t0=0;const cache2={};s.cy0=.7;
  s.bb=()=>{const W=cv._w,H=cv._h,a=s.d.w/s.d.h,wd=W>H*1.25,w=wd?Math.min(W*.5,H*.6*a,820):Math.min(W*.95,H*.44*a),h=w/a,cx=wd?W*(ltr()?.7:.3):W/2;return[cx-w/2,H*.93-h,w,h]};
