@@ -1349,7 +1349,6 @@ const WQ=[
  ['matte','Maserati لامعة وHaval مطفية. سيارتان مختلفتان.','A gloss Maserati and a matte Haval. Two different cars.','نركّب الاثنين. أمسك الاثنين بيدك قبل أن تختار.','We do both. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
  ['black','Peugeot سوداء، وكل ما يظهر على الأسود. البيضاء للنكتة فقط، والتركيب على سيارة داكنة أخرى.','A black Peugeot and everything that black shows. The white car is only there for the joke, and the fitting is on another dark car.','الخدوش الخفيفة في الفيلم تلتئم مع حرارة الشمس. العميقة لا.','Light scratches in the film close with the heat of the sun. Deep cuts do not.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
  ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. السيارة Forthing، والتركيب على سيارة أخرى.','A buyer with a phone light, looking for one scratch. The car is a Forthing, and the fitting is on another car.','إذا بعت سيارتك، ينتقل الضمان إلى المالك الجديد.','If you sell the car, the warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper']]}];
-WQ.forEach(w=>{const n=w.f.length;while(w.f.length<8)w.f.push(w.f[w.f.length%n])});
 const EFC=Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[5],f[6]]]))),askL=()=>C.ask&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WQ.reduce((n,w)=>n+w.f.length,1);
 const secs=n=>A(n>10?`${n} ثانية`:`${n} ثوان`,`${n} seconds`);
 /* one sheet: the film on screen, and a clear layer over it that lifts */
