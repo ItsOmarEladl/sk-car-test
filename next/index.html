@@ -559,7 +559,7 @@ const bgL=(n,wd=isW(innerWidth,innerHeight*.75))=>{const k=wd?'iw':'im',b=BG[n];
 /* the car on that ground */
 function Ride(cv){const s=Stage(cv,{by:.91});let cur=null,old=null,t0=0;const cache2={};s.cy0=.7;
  s.bb=()=>{const W=cv._w,H=cv._h,a=s.d.w/s.d.h,wd=W>H*1.25,w=wd?Math.min(W*.5,H*.6*a,820):Math.min(W*.95,H*.44*a),h=w/a,cx=wd?W*(ltr()?.7:.3):W/2;return[cx-w/2,H*.93-h,w,h]};
- s.cx0=()=>cv._w*(cv._w>cv._h*1.25?(ltr()?.68:.32):.5);
+ s.cx0=()=>cv._w*(cv._w>cv._h*1.25?(ltr()?.68:.32):META[s.k]?.front==='right'?.64:META[s.k]?.front==='left'?.36:.5);
  const get=n=>{const v=[cv._w,cv._h,cv._q,R.dir,BGV].join(),k=n+v;if(cache2.k!==v){for(const q in cache2)delete cache2[q];cache2.k=v}return cache2[k]||(cache2[k]=bgc(n,cv._w,cv._h,Math.min(cv._q,1.6)))};
  s.pb=(x,W,H,t,tor)=>{if(!cur)return;const e=MO?cl((t-t0)/.6):1,draw=(n,a)=>{x.globalAlpha=a;x.drawImage(get(n),0,0,W,H);x.globalAlpha=1};x.save();if(s.ready&&s.ck>.001){const b=s.bb(),c=s.box(),z=1+(c[2]/b[2]-1)*.6;const ox=b[0]+b[2]*s.cu,oy=b[1]+b[3]*s.cv;x.translate(ox,oy);x.scale(z,z);x.translate(-ox,-oy)}
   if(e<1&&old)draw(old,1);draw(cur,e);x.restore();if(tor){x.fillStyle='rgba(6,4,1,.55)';x.fillRect(0,0,W,H)}};
