@@ -1444,7 +1444,7 @@ const WQ=[
  ['ask','فيلمنا من اليابان، وله شهادة منشأ. اطلبها قبل أن تقرر.','Our film comes from Japan and has a certificate of origin. Ask for it before you decide.','أروني شهادة المنشأ','Show me the certificate of origin'],
  ['bad','ما لا يغطيه الضمان أولاً، ثم ما يغطيه. اقرأه قبل أن تدفع.','What our warranty won’t cover, before what it will. Read it before you pay.','أروني الضمان أولاً','Show me the warranty first']]}];
 const WALL=[...WQ.flatMap(w=>w.f.map(f=>f[0])),'shop'],EFC={...Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[3],f[4]]]))),shop:['احجز الفحص المجاني','Book the free inspection']},askL=()=>C.ask&&C.ask!=='shop'&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WALL.length;
-const nF=n=>A(n===1?'فيلم واحد':n<11?`${n} أفلام`:`${n} فيلماً`,n===1?'1 film':`${n} films`);
+const nF=n=>A(n===1?'فيلم واحد':n===2?'فيلمان':n<11?`${n} أفلام`:`${n} فيلماً`,n===1?'1 film':`${n} films`);
 /* one arrow, turned by the reading direction */
 const arw=(m,c='')=>`<button class="ar ${c}" data-m="${m}" aria-label="${m<0?A('الفيلم السابق','Previous film'):A('الفيلم التالي','Next film')}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"${(m>0)===ltr()?'':' style="transform:scaleX(-1)"'}><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
 const secs=n=>A(n>10?`${n} ثانية`:`${n} ثوان`,`${n} seconds`);
