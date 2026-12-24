@@ -420,7 +420,7 @@ dialog.pla::backdrop{background:#05090be6}
 .g-under{--ry:-13deg}.g-under .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-under .gh,.g-after .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-under .cd{width:calc((100% - 56px)/3)}.g-under .sh{aspect-ratio:1/1.5}
 .g-hands .wrl{display:grid;grid-template-columns:1.18fr 1fr;gap:26px 60px;overflow:visible}.g-hands .cd{width:auto;display:grid;grid-template-columns:44% 1fr;gap:26px;align-items:center}.g-hands .cd:first-child{grid-row:1/span var(--rs,3);display:block;align-self:start;position:sticky;top:96px}.g-hands .cd:not(:first-child) .ds{padding:0}.g-hands .cd:first-child h3{font-size:32px}.g-hands{--ry:-3deg;--tz:-10px}
 .g-life .wrl{--gp:22px}.g-life .cd{width:calc((100% - 88px)/5)}.g-life .cd:nth-child(even){padding-top:52px}.g-life .ds h3{font-size:20px}.g-life .ds p,.g-life .ds a{font-size:17px}
-.g-paper .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-paper .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-paper .cd{width:calc((100% - 28px)/2)}.g-paper{--ry:-8deg;--tz:-24px}.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after .cd:first-child:nth-last-child(odd){grid-column:1/-1}.g-after .cd:first-child:nth-last-child(odd) .sh{aspect-ratio:2/1}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
+.g-paper .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-paper .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-paper .cd{width:calc((100% - 56px)/3)}.g-paper .sh{aspect-ratio:1/1.4}.g-paper{--ry:-8deg;--tz:-24px}.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after .cd:first-child:nth-last-child(odd){grid-column:1/-1}.g-after .cd:first-child:nth-last-child(odd) .sh{aspect-ratio:2/1}.g-after .cd:first-child:nth-last-child(6),.g-after .cd:first-child:nth-last-child(6)~.cd:last-child{grid-column:1/-1}.g-after .cd:first-child:nth-last-child(6) .sh,.g-after .cd:first-child:nth-last-child(6)~.cd:last-child .sh{aspect-ratio:2/1}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
 .ap{width:158px;height:110px}.ap img{width:140px;height:100px}.alg .gr{grid-template-columns:repeat(6,1fr);gap:6px;padding:0 48px 40px}.alg .gr span{font-size:14px;padding:26px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.hr3,.wft .sh{transition:none}.hr3.in{animation:none}.fr.up .pf{animation:none;opacity:0}}
 .pla:has(.clo) video{height:min(70svh,calc(92vw*16/9))}
@@ -1388,7 +1388,8 @@ const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','ht
 2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/'],
 3:['“Psion” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Psion'],
 4:['“Poison” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Poison'],
-5:['“High School Snaps” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/']};
+5:['“High School Snaps” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/'],
+6:['“Mell’s Parade” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/']};
 for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
@@ -1406,7 +1407,9 @@ for(const[k,f,s,a,e,m=1]of[
 ['sea','sea',18,'أسوأ موقف في العالم','The worst parking spot in the world'],
 ['notyou','notyou',20,'هذا الفيلم ليس لك','This film isn’t for you',4],
 ['super','super',24,'ليست سيارة خارقة','It’s not a supercar',5],
-['ask','askfilm',22,'اسأل فيلمك من أين جاء','Ask your film where it’s from'],
+['question','question',22,'اسأل السؤال المزعج','Ask the annoying question',6],
+['look','look',20,'ثم تلتفت إليها','And then you look back',3],
+['ask','askfilm2',22,'اسأل فيلمك من أين جاء','Ask your film where it’s from'],
 ['bad','badnews',25,'الخبر السيئ أولاً','Bad news first',2],
 ['wrong','wrong',15,'شيء واحد خطأ في هذه السيارة','One thing is wrong with this car'],
 ['matte','both',18,'هي قالت لامع، وهو قال مطفي','She said gloss. He said matte'],
@@ -1439,8 +1442,10 @@ const WQ=[
  ['wrong','Maserati عليها فيلم. حاول أن تجد حافته.','A Maserati with film on it. Try to find the edge.','أبحث عن الحواف بنفسي','Let me look for the edges'],
  ['matte','Maserati لامعة وHaval مطفية. أمسك الاثنين قبل أن تختار.','A gloss Maserati and a matte Haval. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
  ['black','Peugeot سوداء، وكل ما يظهر على الأسود بعد كل غسلة.','A black Peugeot, and everything that black shows after every wash.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
- ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. وضمانك ينتقل إلى المالك الجديد.','A buyer with a phone light, looking for one scratch. Your warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper']]},
-{id:'paper',q:['ماذا أستلم مكتوباً؟','What do I get in writing?'],f:[
+ ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. وضمانك ينتقل إلى المالك الجديد.','A buyer with a phone light, looking for one scratch. Your warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper'],
+ ['look','IM LS7 بيضاء. توقفها، وتمشي، ثم تلتفت لتراها. كل مرة.','A white IM LS7. You park it, you walk away, and you turn around. Every time.','أحمي سيارتي أيضاً','Protect mine too']]},
+{id:'paper',q:['ماذا أسأل قبل أن أدفع؟','What should I ask before I pay?'],f:[
+ ['question','Renault زرقاء، والسؤال الذي كدت لا تسأله. الآن أفضل من بعد التركيب.','A blue Renault, and the question you almost kept quiet. Better now than after.','أسأل سؤالي وجهاً لوجه','Ask mine face to face'],
  ['ask','فيلمنا من اليابان، وله شهادة منشأ. اطلبها قبل أن تقرر.','Our film comes from Japan and has a certificate of origin. Ask for it before you decide.','أروني شهادة المنشأ','Show me the certificate of origin'],
  ['bad','ما لا يغطيه الضمان أولاً، ثم ما يغطيه. اقرأه قبل أن تدفع.','What our warranty won’t cover, before what it will. Read it before you pay.','أروني الضمان أولاً','Show me the warranty first']]}];
 const WALL=[...WQ.flatMap(w=>w.f.map(f=>f[0])),'shop'],EFC={...Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[3],f[4]]]))),shop:['احجز الفحص المجاني','Book the free inspection']},askL=()=>C.ask&&C.ask!=='shop'&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WALL.length;
