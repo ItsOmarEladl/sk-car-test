@@ -229,6 +229,9 @@ html[data-lab] #bpop{border-radius:4px}
 @media(min-width:900px){.lab:before{height:58%;inset-inline:auto 0;width:60%;background:radial-gradient(closest-side,#060c0fe0 40%,#060c0f00)}}
 .lab .ans{text-wrap:pretty}
 .lab :focus-visible,.lst2 :focus-visible{outline-color:#fff}
+.slb i{text-shadow:0 0 3px #060c0f,0 1px 6px #060c0f,0 0 12px #060c0f}
+dialog.pla::backdrop{background:#05090be6}
+@media(max-width:899px){.duo .slb figcaption{text-align:start;padding-inline:var(--pad);font-size:17px;top:-4px}[dir=rtl] .duo .slb figcaption{text-align:right}.duo .slb video{object-position:50% 44%}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -831,7 +834,7 @@ const oldM=s=>{const d=s.d;if(d.chm)return d.chm;const W=Math.round(Math.min(820
  keep(u);const g=u.createLinearGradient(0,0,0,H);g.addColorStop(.3,'#000');g.addColorStop(.55,'#0000');u.fillStyle=g;u.fillRect(0,0,W,H);
  const[h,v]=C2();v.fillStyle='#c9b481';v.fillRect(0,0,W,H);keep(v);return d.chm=[a,e,k,h]};
 const labOn=(s,cv)=>{s.yel=0;const g0=s.gd;s.gd=(lx,W,H)=>{g0(lx,W,H);const y=s.yel;if(y>.004){const[a,e,k,h]=oldM(s);lx.save();if(s.split>=0){lx.beginPath();const q=s.split*W;lx.rect(q,0,W-q,H);lx.clip()}
-   lx.globalCompositeOperation='multiply';lx.globalAlpha=y*.92;lx.drawImage(a,0,0,W,H);lx.globalAlpha=y;lx.drawImage(e,0,0,W,H);lx.globalCompositeOperation='source-atop';{const c=s.rgb||[230,230,230],dk=1-cl((c[0]*.3+c[1]*.59+c[2]*.11)/200);lx.globalAlpha=y*lerp(.1,.4,dk);lx.drawImage(h,0,0,W,H)}lx.globalAlpha=cl(y*2-.9);lx.drawImage(k,0,0,W,H);lx.restore();lx.globalCompositeOperation='source-atop'}
+   lx.globalCompositeOperation='multiply';lx.globalAlpha=y*.92;lx.drawImage(a,0,0,W,H);lx.globalAlpha=y;lx.drawImage(e,0,0,W,H);lx.globalCompositeOperation='source-atop';{const c=s.rgb||[230,230,230],dk=1-cl((c[0]*.3+c[1]*.59+c[2]*.11)/200);lx.globalAlpha=y*lerp(.1,.27,dk);lx.drawImage(h,0,0,W,H)}lx.globalAlpha=cl(y*2-.9);lx.drawImage(k,0,0,W,H);lx.restore();lx.globalCompositeOperation='source-atop'}
   const g=lx.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${FLR},0)`);g.addColorStop(.55,`rgba(${FLR},.06)`);g.addColorStop(1,`rgba(${FLR},.5)`);lx.fillStyle=g;lx.fillRect(0,0,W,H)};
  const fit=()=>{const L=cv.closest('.lab'),p=L&&$('.pnl',L);if(!p||!L.offsetHeight)return;const v=(L.offsetHeight-p.offsetHeight-20)/L.offsetHeight;s.gy=innerWidth>=900?.8:v};s.fit=fit;fit()};
 const words=(h,m,s='')=>{$('#wrd').innerHTML=`<h1 tabindex="-1">${h}</h1>${s?`<p class="sb">${s}</p>`:''}`};
@@ -902,7 +905,7 @@ const sBack=(o,ok)=>{words(A('الفيلم يُستبدل. صبغ الوكالة
 const CORE=[['stone',['الحصاة','Stone'],['جسم الفيلم ينضغط ثم يعود. حصاة كبيرة على سرعة عالية قد تصل إلى الصبغ حتى معه.','The film gives, then comes back. A big stone at high speed can still get through.']],['sun',['الشمس','Sun'],['في اختبار المصنع، بعد 2,000 ساعة من الأشعة فوق البنفسجية، تغيّر لونه أقل من أن تراه العين. والاصفرار مكتوب في ضمانه.','In the factory test, after 2,000 hours of UV, its colour moved less than the eye can see. Yellowing is written into its warranty.']],['wash',['الغسيل','Wash'],['وجه الفيلم يلتئم مع حرارة الشمس. هذا للخدش الخفيف، لا للجرح العميق.','Its top coat closes light scratches in the heat of the sun. Light ones, not deep cuts.']]];
 const sCore=(foc,ok)=>{const sn=new Set();words(A('نفس الضربة. فيلمان.','Same hit. Two films.'));foc();const go=k=>{const c=CORE.find(q=>q[0]===k);sn.add(k);const v=slab([k+'_c',k+'_t'],[A('الأرخص','Cheaper'),A('TAKAI، من اليابان','TAKAI, from Japan')]);let n=0;const st=()=>{if(++n===2&&ok())v.forEach(run)};v.forEach(q=>{if(q.readyState>2)st();else q.oncanplay=()=>{q.oncanplay=null;st()}});
   draw(k,c)},draw=(k,c)=>{pan(`${rail(6)}<div class="ops r3 tr">${CORE.map(q=>`<button class="op" data-t="${q[0]}" aria-pressed="${q[0]===k}">${A(...q[1])}${sn.has(q[0])?'':'<i></i>'}</button>`).join('')}</div><p class="ans">${c?A(...c[2]):A('اضغط على واحدة. تحدث للفيلمين معاً.','Tap one. It happens to both films at once.')}</p>${c?next(A('ضعه على سيارتي','Put it on my car')):''}`);$('.tr').onclick=e=>{const q=e.target.closest('[data-t]');if(q)go(q.dataset.t)};const b=$('#nx');if(b)b.onclick=()=>hour(7);if(k)$(`[data-t="${k}"]`).focus({preventScroll:true})};
- slab(['stone_c','stone_t'],[A('الأرخص','Cheaper'),A('TAKAI، من اليابان','TAKAI, from Japan')]);draw('',null)};
+ slab(['stone_c','stone_t'],[A('الأرخص','Cheaper'),A('TAKAI، من اليابان','TAKAI, from Japan')]);{const h=$('.lab .hint');if(h)h.textContent=CAP()}draw('',null)};
 document.addEventListener('click',e=>{const q=e.target.closest('.rail [data-h]');if(q&&RD)hour(+q.dataset.h)});
 /* ===== the result: paper after the dark ===== */
 const RIM=k=>`v/r_${FI[k][1]}.webp`;
