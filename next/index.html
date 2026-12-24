@@ -1049,7 +1049,7 @@ const oldM=s=>{const d=s.d;if(d.chm)return d.chm;const W=Math.round(Math.min(820
 const washM=s=>{const d=s.d;if(d.wsh)return d.wsh;const W=d.w,H=d.h,q=rng(23),on=(x,y)=>x>0&&y>0&&x<W&&y<H&&d.m[((y|0)*W+(x|0))*4]>200,R=W*.16,
   spot=u=>{let b=[u*W,H*.5],bs=-1;for(let i=0;i<240;i++){const x=(u+(q()-.5)*.3)*W,y=(.25+q()*.5)*H;if(!on(x,y))continue;let n=0;for(let k=0;k<40;k++){const a=k*2.4,r=R*.8*Math.sqrt((k+.5)/40);n+=on(x+Math.cos(a)*r,y+Math.sin(a)*r)}n-=Math.abs(x/W-u)*30;if(n>bs){bs=n;b=[x,y]}}return b},P=[spot(.3),spot(.72)],
   C=()=>{const c=mk(W,H);return[c,c.getContext('2d')]},rg=(x,p,r,l)=>{const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r);l.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,W,H)};
- const[dm,x]=C();x.fillStyle='rgba(7,9,13,.62)';x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-out';P.forEach(p=>rg(x,p,R*1.25,[[0,'rgba(0,0,0,.6)'],[.5,'rgba(0,0,0,.3)'],[1,'rgba(0,0,0,0)']]));
+ const[dm,x]=C();x.fillStyle='rgba(7,9,13,.5)';x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-out';P.forEach(p=>rg(x,p,R*1.25,[[0,'rgba(0,0,0,.6)'],[.5,'rgba(0,0,0,.3)'],[1,'rgba(0,0,0,0)']]));
  const[gl,y]=C();P.forEach(p=>rg(y,p,R*.42,[[0,'rgba(255,253,244,.95)'],[.16,'rgba(255,250,236,.7)'],[.45,'rgba(255,248,230,.2)'],[1,'rgba(255,250,235,0)']]));
  const[ln,z]=C();z.lineCap='round';P.forEach(p=>{for(let i=0;i<1500;i++){const r=R*(.07+.93*Math.pow(q(),.8)),a=q()*6.283,l=(.05+q()*.16)*Math.min(1,R*.4/r+.35),X=p[0]+Math.cos(a)*r,Y=p[1]+Math.sin(a)*r;if(!on(X,Y))continue;z.strokeStyle=`rgba(255,250,238,${(1-r/R)**.8*(.3+q()*.7)})`;z.lineWidth=W/1100*(.6+q()*.8);const o=(q()-.5)*r*.12;z.beginPath();z.arc(p[0]+o,p[1]-o,r,a-l,a+l);z.stroke()}});
  z.globalCompositeOperation='destination-in';z.drawImage(maskOf(d),0,0,W,H);return d.wsh=[dm,gl,ln]};
@@ -1107,7 +1107,7 @@ function hour(i){const h=HR[i],me=++rn;C.far=Math.max(C.far||0,i);DI=i;save();co
   pan(`${rail(i)}<p class="ans">${A(...o[3])}</p>${mid}${h.id==='sun'?`<div class="act">${`<button class="btn" id="nx">${A(...h.n)}</button>`}${fmb('alfa').replace(EF.alfa[ltr()?3:2],`<b>${A('حدث فعلاً','A real case')}</b> $&`)}</div>`:nx(A(...h.n))}`);$('#nx').onclick=()=>hour(i+1);const ed=$('#ed');if(ed)ed.onclick=()=>hour(i);
   if(h.id==='road'){RD.marks=0;half();RD.go('road');later(()=>{RD.shake=1;ease({marks:.5},700)},420);later(()=>RD.go(''),1500);later(()=>{twin(1,D=>D.forEach((s,n)=>twHit(s,n)));say2(CAP())},900)}
   if(h.id==='sun'){let D=null;twin(1,d=>{D=d;set()});const r=$('#tm'),set=()=>{const k=r.value/100;RD.yel=k;RD.marks=.5;if(D){D[1].age=k;D.forEach(s=>s.put());twV(1,k>.8);twV(0,k>.8)}r.style.setProperty('--k',r.value+'%')};say2(CAP());let hand=0;r.oninput=()=>{hand=1;set()};until(3400,k=>{if(ok()&&!hand){r.value=io3(k)*100;set()}})}
-  if(h.id==='wash'){RD.tch=null;RD.go('');say2(CAP());half();ease({wd:1,wl:1,wr:1},MO?900:1).then(()=>{if(ok())ease({wl:0},MO?1900:1)});twin(1,D=>{D[1].age=.6;twWash(D)})}
+  if(h.id==='wash'){RD.tch=null;RD.go('');say2(CAP());half();ease({wd:1,wl:1,wr:1,...DAM.wash},MO?900:1).then(()=>{if(ok())ease({wl:0},MO?1900:1)});twin(1,D=>{D[1].age=.6;twWash(D)})}
   if(h.id==='look'){C.fin=o[0];save();setCar();RD.film=0;if(MO)until(1500,k=>{if(ok())RD.film=io3(k)}).then(()=>{if(ok())RD.film=-1});else RD.film=-1}
   $('#nx').focus({preventScroll:true})};
  ask();
