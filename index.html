@@ -426,7 +426,7 @@ dialog.pla::backdrop{background:#05090be6}
 .g-under{--ry:-13deg}.g-under .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-under .gh,.g-after .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-under .cd{width:calc((100% - 56px)/3)}.g-under .sh{aspect-ratio:1/1.5}
 .g-hands .wrl{display:grid;grid-template-columns:1.18fr 1fr;gap:26px 60px;overflow:visible}.g-hands .cd{width:auto;display:grid;grid-template-columns:44% 1fr;gap:26px;align-items:center}.g-hands .cd:first-child{grid-row:1/span var(--rs,3);display:block;align-self:start;position:sticky;top:96px}.g-hands .cd:not(:first-child) .ds{padding:0}.g-hands .cd:first-child h3{font-size:32px}.g-hands{--ry:-3deg;--tz:-10px}
 .g-life .wrl{--gp:22px}.g-life .cd{width:calc((100% - 88px)/5)}.g-life .cd:nth-child(even){padding-top:52px}.g-life .ds h3{font-size:20px}.g-life .ds p,.g-life .ds a{font-size:17px}
-.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
+.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after .cd:first-child:nth-last-child(odd){grid-column:1/-1}.g-after .cd:first-child:nth-last-child(odd) .sh{aspect-ratio:2/1}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
 .ap{width:158px;height:110px}.ap img{width:140px;height:100px}.alg .gr{grid-template-columns:repeat(6,1fr);gap:6px;padding:0 48px 40px}.alg .gr span{font-size:14px;padding:26px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.hr3,.wft .sh{transition:none}.hr3.in{animation:none}.fr.up .pf{animation:none;opacity:0}}
 .pla:has(.clo) video{height:min(70svh,calc(92vw*16/9))}
@@ -1332,12 +1332,16 @@ XV.contact=()=>{const d=dxNow();return`<div class="rm"><section class="ct2"><div
 /* ===== our work: the films themselves, standing in space, each with its explanation ===== */
 /* new films, with music and words on screen, in place of the ones that spoke */
 /* music by number; a film names its track in the last field */
+const PV={notyou:'notyou2',minute:'minute2'};/* card pictures saved again under a new name */
 const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete'],
-2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/']};
+2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/'],
+3:['“Psion” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Psion'],
+4:['“Poison” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Poison']};
 for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
 ['late','late',18,'هل فات الوقت على سيارتي؟','Is it too late for mine?'],
+['minute','minute',60,'الرجل الذي لا يترك أثراً','The man who leaves no trace',3],
 ['hand','hands',21,'أفضل شغله لن تراه','You will never see his best work'],
 ['quiet','quiet',18,'ثانية لا يتكلم فيها أحد','For this second nobody talks'],
 ['patient','patient',18,'المريض مستيقظ','The patient is awake'],
@@ -1348,6 +1352,7 @@ for(const[k,f,s,a,e,m=1]of[
 ['belt','august',18,'أحد كان يجلس في سيارتك','Someone’s been sitting in your car'],
 ['night','night',18,'لم يتصل بك أحد','Nobody called you'],
 ['sea','sea',18,'أسوأ موقف في العالم','The worst parking spot in the world'],
+['notyou','notyou',20,'هذا الفيلم ليس لك','This film isn’t for you',4],
 ['wrong','wrong',15,'شيء واحد خطأ في هذه السيارة','One thing is wrong with this car'],
 ['matte','both',18,'هي قالت لامع، وهو قال مطفي','She said gloss. He said matte'],
 ['black','black',18,'الأسود لا يخفي سراً','Black can’t keep a secret'],
@@ -1361,11 +1366,12 @@ const WQ=[
  ['scratch','باب Renault مليء بالخدوش. يخرج الفيلم، والصبغ تحته نظيف.','A Renault door full of scratches. The film comes off, and the paint under it is clean.','خدش في الفيلم أم في الصبغ؟','Is my scratch in the film or the paint?'],
  ['late','فيلم قديم يخرج قطعة بعد قطعة. نفحص الصبغ أولاً، ونقول لك ما وجدناه.','Old film comes off piece by piece. We check the paint first and tell you what we find.','افحصوا سيارتي القديمة','Check my older car']]},
 {id:'hands',q:['كيف يُركّب الفيلم؟','How does the film go on?'],f:[
- ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. عندما تزورنا، انظر إلى الزوايا أولاً.','Water, then the film, then the hand that hides the edge. When you visit, look at the corners first.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself'],
+ ['minute','دقيقة مع اليد التي تركّب الفيلم. إذا لاحظت شغلها، فقد أخطأت.','One minute with the hands that fit the film. If you notice the work, it failed.','أريده أن يعمل على سيارتي','I want him on my car'],
  ['quiet','فريق واحد على Deepal G318. السيارة الكاملة تأخذ من يومين إلى 3 أيام.','One team on a Deepal G318. A full car takes 2 to 3 days.','أختار يوماً لسيارتي','Pick a day for my car'],
  ['patient','التركيب كأنه عملية: قفازات، وماء، ثم جلد جديد.','The fitting, told like an operation: gloves, water, new skin.','أروني كيف تعملون','Show me how you work'],
  ['parts','Leopard 8 في ورشتنا. المقبض والمرآة والمصباح في مكانها، ونحن نعمل حولها.','A Leopard 8 in our workshop. Handle, mirror and headlight stay on, and we work around them.','أريد أن أحضر التركيب','I want to watch the fitting'],
- ['yes','سيارتك جاهزة، لكن ثلاثة يقولون نعم قبل أن تستلمها. الأخير هو أنت.','Your car is finished, but three people say yes before you drive it. The last one is you.','أريد أن أفحصها قبل أن أوقّع','I want to check it before I sign']]},
+ ['yes','سيارتك جاهزة، لكن ثلاثة يقولون نعم قبل أن تستلمها. الأخير هو أنت.','Your car is finished, but three people say yes before you drive it. The last one is you.','أريد أن أفحصها قبل أن أوقّع','I want to check it before I sign'],
+ ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. عندما تزورنا، انظر إلى الزوايا أولاً.','Water, then the film, then the hand that hides the edge. When you visit, look at the corners first.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself']]},
 {id:'life',q:['أين تعيش سيارتك؟','Where does your car live?'],f:[
  ['desert','Prado عليها فيلمنا. الرمل يصل إلى الفيلم قبل الصبغ.','A Prado with our film on it. The sand reaches the film before the paint.','ماذا تحتاج سيارتي للصحراء؟','What does my car need for the desert?'],
  ['photo','الكل يتصوّر مع Urus، ثم يستند عليها أحدهم.','Everyone takes a photo with the Urus. Then someone leans on her.','أي أجزاء أحمي أولاً؟','Which parts should I cover first?'],
@@ -1373,6 +1379,7 @@ const WQ=[
  ['night','الساعة 2 ليلاً. GMC، ونظرة أخيرة قبل النوم.','2 AM. A GMC, and one last look before bed.','انظروا إلى سيارتي معي','Look at my car with me'],
  ['sea','ملح وموج، ولا مكان للوقوف. نعم، نحمي القوارب أيضاً.','Salt, waves and nowhere to park. Yes, we protect boats too.','أسأل عن قاربي','Ask about my boat']]},
 {id:'after',q:['كيف ستبدو بعدها؟','How will it look after?'],f:[
+ ['notyou','Porsche سوداء عليها فيلمنا. إذا كنت لا تنظر إلى سيارتك بعد أن تقفلها، فلا تشاهده.','A black Porsche with our film on it. If you never look back at your car, skip this one.','أروني الفيلم على سيارة حقيقية','Show me the film on a real car'],
  ['wrong','Maserati عليها فيلم. حاول أن تجد حافته.','A Maserati with film on it. Try to find the edge.','أبحث عن الحواف بنفسي','Let me look for the edges'],
  ['matte','Maserati لامعة وHaval مطفية. أمسك الاثنين قبل أن تختار.','A gloss Maserati and a matte Haval. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
  ['black','Peugeot سوداء، وكل ما يظهر على الأسود بعد كل غسلة.','A black Peugeot, and everything that black shows after every wash.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
@@ -1383,7 +1390,7 @@ const nF=n=>A(n===1?'فيلم واحد':n<11?`${n} أفلام`:`${n} فيلما�
 const arw=(m,c='')=>`<button class="ar ${c}" data-m="${m}" aria-label="${m<0?A('الفيلم السابق','Previous film'):A('الفيلم التالي','Next film')}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"${(m>0)===ltr()?'':' style="transform:scaleX(-1)"'}><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
 const secs=n=>A(n>10?`${n} ثانية`:`${n} ثوان`,`${n} seconds`);
 /* one sheet: a still of its own for every place on the page, and a clear layer over it that lifts */
-const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${im}.webp`)}" alt="" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
+const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${PV[im]||im}.webp`)}" alt="" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
 const wkC=(f,j,n)=>`<article class="cd" data-j="${j}"><button class="sh" data-ef="${f[0]}" aria-label="${A('شاهد: ','Watch: ')+A(EF[f[0]][2],EF[f[0]][3])}">${sheet(f[0],`<i class="py"></i><em>${secs(EF[f[0]][1])}</em>`)}</button><div class="ds"><h3>${A(EF[f[0]][2],EF[f[0]][3])}</h3><p>${A(f[1],f[2])}</p><a href="#contact" data-go="contact" data-bk data-ask="${f[0]}">${A(f[3],f[4])}</a></div></article>`;
 XV.work=()=>`<div class="wkx"><section class="wh0"><div class="w1"><h1 tabindex="-1">${A('شاهد الشغل قبل أن تسمع عنه.','See the work before you hear about it.')}</h1><p>${A(`${FN} فيلماً قصيراً من شغلنا. ابدأ بالسؤال الذي يهمك.`,`${FN} short films of our own work. Start with the question on your mind.`)}</p><button class="wbt all" data-ef="${WALL[0]}">${A('شاهدها واحداً بعد الآخر','Watch them one by one')}</button></div>
 <div class="hal" dir="ltr"><div class="hr3">${[...WQ.map((w,i)=>[w.q,'wq-'+w.id,w.f.length]),[['أين نعمل؟','Where do we work?'],'wq-shop',1]].map((o,i)=>`<button class="hpl" data-to="${o[1]}" data-i="${i}">${sheet('h'+i,`<b dir="auto">${A(...o[0])}<small>${nF(o[2])}</small></b>`,0)}</button>`).join('')}</div></div><div class="hn">${arw(-1)}${arw(1)}</div></section>
@@ -1424,7 +1431,7 @@ XM.work=()=>{const root=$('.wkx'),dir=ltr()?1:-1,off=[],S=[];WKS&&WKS();
  $$('.wkq',root).forEach(w=>{const rl=$('.wrl',w),cd=$$('.cd',rl),sh=cd.map(c=>$('.sh',c)),n=cd.length,ct=$('.wct i',w),o={w,cur:-1,vis:0};S.push(o);
   const max=()=>rl.scrollWidth-rl.clientWidth,fit=()=>max()<6,
   prev=b=>sh.forEach((q,j)=>{const v=$('video',q);if(j!==o.cur||!b||!MO){if(v){v.pause();if(j!==o.cur)v.remove()}return}
-   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/c-${q.dataset.ef}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})}),
+   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/c-${PV[q.dataset.ef]||q.dataset.ef}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})}),
   put=(c,lift)=>{if(c===o.cur)return;o.cur=c;cd.forEach((q,j)=>{q.classList.toggle('fr',j===c);q.classList.toggle('up',j===c&&!!lift)});if(ct)ct.textContent=`${c+1} / ${n}`;if(o.vis)prev(1)},
   dep=p=>cd.forEach((q,j)=>{const d=Math.max(-2,Math.min(2,j-p))*dir;q.style.setProperty('--d',d.toFixed(3));q.style.setProperty('--e',Math.abs(d).toFixed(3))}),
   lay=l=>{const f=fit();rl.classList.toggle('wft',f);if(f){dep(Math.max(0,o.cur));if(o.cur<0)put(0,l)}else{const p=Math.abs(rl.scrollLeft)/max()*(n-1);dep(p);put(Math.round(p),l)}};
