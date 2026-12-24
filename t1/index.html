@@ -225,6 +225,10 @@ html[data-lab] #bpop{border-radius:4px}
 @media(min-width:900px){.lab .pin{height:auto}.lab .pin>.act{margin-top:24px}.lab .tru{margin-top:14px}[lang=en] .lab[data-s=home] .wrd h1{max-width:min(40vw,540px)}}
 .lab .fmb b{display:block;color:var(--ch);font-weight:500}
 @media(min-width:900px){.slw{inset-inline:auto 7%;width:46%;top:9%;height:35%}.slw.duo{inset-inline:auto 5%;width:50%}.slb{overflow:visible}}
+.lab:before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:62%;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(#060c0fe6 30%,#060c0fb0 58%,#060c0f00)}.lab.sl:before{opacity:1}
+@media(min-width:900px){.lab:before{height:58%;inset-inline:auto 0;width:60%;background:radial-gradient(closest-side,#060c0fe0 40%,#060c0f00)}}
+.lab .ans{text-wrap:pretty}
+.lab :focus-visible,.lst2 :focus-visible{outline-color:#fff}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -834,7 +838,7 @@ const words=(h,m,s='')=>{$('#wrd').innerHTML=`<h1 tabindex="-1">${h}</h1>${s?`<p
 const MCQ=n=>VQ(`v/m_${n}.mp4`),MCP=n=>VQ(`v/m_${n}.webp`);
 const slb=(n,cap,lb=1)=>`<figure class="slb ${n.endsWith('t')?'tk':'ch'}"><video muted playsinline preload="auto" src="${MCQ(n)}" poster="${VQ(`v/m_${n}${MO?'_0':''}.webp`)}" width="640" height="460" aria-label="${A(...SLA[n])}"></video>${lb?`<i class="s1">${A('الفيلم','Film')}</i><i class="s2">${A('صبغك','Your paint')}</i>`:''}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
 const SLA={stone_c:['الحصاة تخترق الفيلم الرقيق وتصل إلى الصبغ','The stone goes through the thin film into the paint'],stone_t:['الفيلم ينضغط ثم يعود، والصبغ تحته سليم','The film gives way and comes back, the paint stays whole'],sun_c:['الفيلم يصفرّ ويتشقق','The film turns yellow and cracks'],sun_t:['الفيلم يبقى شفافاً تحت نفس الضوء','The film stays clear under the same light'],wash_c:['خطوط الغسيل تبقى','The wash lines stay'],wash_t:['الخطوط الخفيفة تختفي مع الحرارة','The light lines close with heat']};
-const slab=(l,cap)=>{const w=$('#slw');if(!w)return;if(!l){w.classList.remove('in');w.innerHTML='';return[]}w.innerHTML=l.map((n,i)=>slb(n,cap?.[i],l.length<2)).join('');w.classList.toggle('duo',l.length>1);if(!wide()&&l.length<2&&RD?.d){const L=$('.lab').getBoundingClientRect().top,t=$('#wrd').getBoundingClientRect().bottom-L+2,b=RD.bb()[1];w.style.cssText=`top:${t}px;height:${Math.max(150,b-t+12)}px`}else w.style.cssText='';requestAnimationFrame(()=>w.classList.add('in'));return $$('video',w)};
+const slab=(l,cap)=>{const w=$('#slw');if(!w)return;$('.lab').classList.toggle('sl',!!l);if(!l){w.classList.remove('in');w.innerHTML='';return[]}w.innerHTML=l.map((n,i)=>slb(n,cap?.[i],l.length<2)).join('');w.classList.toggle('duo',l.length>1);if(!wide()&&l.length<2&&RD?.d){const L=$('.lab').getBoundingClientRect().top,t=$('#wrd').getBoundingClientRect().bottom-L+2,b=RD.bb()[1];w.style.cssText=`top:${t}px;height:${Math.max(150,b-t+12)}px`}else w.style.cssText='';requestAnimationFrame(()=>w.classList.add('in'));return $$('video',w)};
 const run=v=>{if(!MO){const f=()=>v.currentTime=v.duration||9;v.readyState?f():v.onloadedmetadata=f;return}v.currentTime=0;v.play()?.catch(()=>{})};
 V.day=()=>`<section class="day lab" data-day><canvas role="img" aria-label="${A('سيارتك في دبي','Your car in Dubai')}"></canvas><div class="slw" id="slw"></div><div class="wrd" id="wrd"></div><p class="egn" id="egn" hidden></p><p class="hint off" id="hint"></p><div class="hdl" id="hdl" hidden></div><div class="pnl"><div class="pin" id="pin" aria-live="polite"></div></div></section>`;
 /* ----- the steps ----- */
@@ -913,6 +917,7 @@ XV.plan=()=>{sync();const[k,k2,df]=pickF(),n=noF().filter((x,i)=>!(i===0&&!C.ev&
 XM.plan=()=>{ride();DI=8;dark();RD.fit();RD.place('night');setCar();egn();words(A(`<span class="${mine().length<17?'nb':''}">${esc(mine())}،</span> كما في يومها الأول.`,`Your <span class="${mine().length<17?'nb':''}">${esc(mine())}</span>, the way it was on day one.`));const s=RD,go=()=>{if(s.dead)return;if(!s.ready)return void setTimeout(go,150);s.film=0;until(2000,k=>{if(!s.dead)s.film=io3(k)}).then(()=>{if(!s.dead)s.film=-1})};if(MO)go();
  const ow=()=>{const v=C.st==='new'?C.age:C.st,o=OWN.find(x=>x[0]===v);$('#ow').innerHTML=ops(OWN,v)+(v==='w'?`<div class="vc2" role="status"><b>${A('مبروك، لك voucher.','Congratulations, you have a voucher.')}</b><span>${A('سيارتك في أسبوعها الأول. أحضر ورقة الاستلام معك يوم الفحص.','Your car is in its first week. Bring the delivery paper to the inspection.')}</span></div>`:o?`<p class="ans" role="status">${A(...o[3])}</p>`:'');$('#ow .ops').onclick=e=>{const q=e.target.closest('[data-o]');if(!q)return;const w=q.dataset.o;C.st=w==='w'||w==='m'?'new':w;C.age=w==='w'||w==='m'?w:'';save();ow();$(`#ow [data-o="${w}"]`).focus({preventScroll:true})}};ow();
  $('#again').onclick=()=>{C.far=0;C.dy={};save();NX=1;goV('')}};
+addEventListener('resize',()=>{RD?.lab&&RD.fit()});
 
 /* ===== the frame: menu, language, pages ===== */
 const NV=[['','اختبر سيارتك','Test your car'],['films','الأفلام','Films'],['heat','العزل الحراري','Heat film'],['work','أعمالنا','Our work'],['contact','تواصل معنا','Contact us']];
@@ -950,7 +955,7 @@ function openV(v,top=1){for(const s of scenes){scenes.delete(s);s.off&&s.off()}i
  if(MO&&document.startViewTransition&&openV.n)slice(dr);else dr();openV.n=1}
 function goV(v){if(v===vOf()&&openV.n&&v!=='')return;try{history.pushState({},'',location.pathname+location.search+(v?'#'+v:''))}catch(e){location.hash=v}openV(v)}
 addEventListener('popstate',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());openV(vOf())});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if('bk'in a.dataset)WB=a.dataset.bk||'';if('home'in a.dataset)NX=null;goV(a.dataset.go);return}if(e.target.closest('[data-lang]')){LANG=A('en','ar');setL();save();head();NX=PG==='check'&&DI>=0?DI:null;openV(vOf(),0)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if('bk'in a.dataset)WB=a.dataset.bk||'';if('home'in a.dataset)NX=null;goV(a.dataset.go);return}if(e.target.closest('[data-lang]')){LANG=A('en','ar');try{sessionStorage.sk_l=LANG}catch(e){}setL();save();head();NX=PG==='check'&&DI>=0?DI:null;openV(vOf(),0)}});
 /* the pop-up: once a page, only after he does something */
 let PPX={};try{PPX=JSON.parse(sessionStorage.sk_pp||'{}')}catch(e){}
 let PPK='',PPW='',PPD=0;const popX=k=>{PPX[k]=1;try{sessionStorage.sk_pp=JSON.stringify(PPX)}catch(e){}},popOff=()=>{$('#bpop')?.remove();PPK='';PPD=0},popAt=(k,w)=>{popOff();PPK=k;PPW=w},popGo=()=>{PPD++;if(PPD>=3)popUp()};
