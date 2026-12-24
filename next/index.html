@@ -109,6 +109,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:0}
 .fmc i:after{content:"";border:9px solid transparent;border-left:15px solid #c00030;border-right:0;margin-left:4px}
 .fmc b{font-weight:600;font-size:18px;line-height:1.3}.fmc small{display:block;font-weight:400;font-size:15px;color:#dfe6e8}
 .fmc>span{position:static;padding:14px 18px 18px;background:#0c1a2b}
+[dir=rtl] .tl b{text-align:right}.nb{white-space:nowrap}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -663,7 +664,7 @@ ${(w=>w?`<section class="one"><img src="${UR(`w/k_${w[0]}.webp`)}" alt="${w[1]}"
 ${gq(0)}</section>${C.age==='w'?`<section class="sec vch"><h2>${A('مبروك، لك voucher.','Congratulations, you have a voucher.')}</h2><p>${A('سيارتك في أسبوعها الأول. أحضر ورقة الاستلام معك يوم الفحص.','Your car is in its first week. Bring the delivery paper to the inspection.')}</p></section>`:''}
 <section class="sec end"><h2>${new Date(Date.now()+144e5+864e5).getUTCDay()?A('غداً الساعة 10، نراها معك.','Tomorrow at 10, we look at it together.'):A('الاثنين الساعة 10، نراها معك.','Monday at 10, we look at it together.')}</h2><p>${A('ربع ساعة، مجاناً. نفحص الصبغ معك، وتمسك الفيلم بيدك.','Fifteen minutes, free. We check the paint with you, and you hold the film in your hand.')}</p><div class="act"><a class="btn" href="#contact" data-go="contact" data-bk>${A('اختر يومك','Pick your day')}</a><button class="btn g" id="again">${A('أعد اليوم من البداية','Start the day again')}</button></div></section>`};
 const ride=()=>{RD=Ride($('.day canvas'))};
-XM.plan=()=>{ride();DI=5;tone('street');RD.place('street');setCar();egn();RD.film=-1;words(A(`${esc(mine())}، والفيلم عليها.`,`Your ${esc(mine())}, protected.`),1860);const s=RD,go=()=>{if(s.dead)return;if(!s.ready)return void setTimeout(go,150);s.marks=.7;s.age=.35;s.film=0;setTimeout(()=>until(2200,k=>{if(!s.dead)s.film=io3(k)}).then(()=>{if(!s.dead){s.marks=s.age=0;s.film=-1}}),500)};go();
+XM.plan=()=>{ride();DI=5;tone('street');RD.place('street');setCar();egn();RD.film=-1;words(A(`<span class="nb">${esc(mine())}،</span> والفيلم عليها.`,`Your ${esc(mine())}, protected.`),1860);const s=RD,go=()=>{if(s.dead)return;if(!s.ready)return void setTimeout(go,150);s.marks=.7;s.age=.35;s.film=0;setTimeout(()=>until(2200,k=>{if(!s.dead)s.film=io3(k)}).then(()=>{if(!s.dead){s.marks=s.age=0;s.film=-1}}),500)};go();
  $('#again').onclick=()=>{C.far=0;C.dy={};save();NX=0;goV('')}};
 const toPlan=()=>goV('plan');
 /* ===== films: he finds his own hour ===== */
