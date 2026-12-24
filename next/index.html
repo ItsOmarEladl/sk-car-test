@@ -1332,9 +1332,11 @@ XV.contact=()=>{const d=dxNow();return`<div class="rm"><section class="ct2"><div
 /* ===== our work: the films themselves, standing in space, each with its explanation ===== */
 /* new films, with music and words on screen, in place of the ones that spoke */
 /* music by number; a film names its track in the last field */
+const PV={notyou:'notyou2'};/* previews saved again under a new name */
 const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete'],
 2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/'],
-3:['“Psion” by Quaro','CC BY 4.0, edited','https://creativecommons.org/licenses/by/4.0/']};
+3:['“Psion” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Psion'],
+4:['“Poison” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Poison']};
 for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
@@ -1350,7 +1352,7 @@ for(const[k,f,s,a,e,m=1]of[
 ['belt','august',18,'أحد كان يجلس في سيارتك','Someone’s been sitting in your car'],
 ['night','night',18,'لم يتصل بك أحد','Nobody called you'],
 ['sea','sea',18,'أسوأ موقف في العالم','The worst parking spot in the world'],
-['notyou','notyou',20,'هذا الفيلم ليس لك','This film isn’t for you'],
+['notyou','notyou',20,'هذا الفيلم ليس لك','This film isn’t for you',4],
 ['wrong','wrong',15,'شيء واحد خطأ في هذه السيارة','One thing is wrong with this car'],
 ['matte','both',18,'هي قالت لامع، وهو قال مطفي','She said gloss. He said matte'],
 ['black','black',18,'الأسود لا يخفي سراً','Black can’t keep a secret'],
@@ -1429,7 +1431,7 @@ XM.work=()=>{const root=$('.wkx'),dir=ltr()?1:-1,off=[],S=[];WKS&&WKS();
  $$('.wkq',root).forEach(w=>{const rl=$('.wrl',w),cd=$$('.cd',rl),sh=cd.map(c=>$('.sh',c)),n=cd.length,ct=$('.wct i',w),o={w,cur:-1,vis:0};S.push(o);
   const max=()=>rl.scrollWidth-rl.clientWidth,fit=()=>max()<6,
   prev=b=>sh.forEach((q,j)=>{const v=$('video',q);if(j!==o.cur||!b||!MO){if(v){v.pause();if(j!==o.cur)v.remove()}return}
-   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/c-${q.dataset.ef}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})}),
+   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/c-${PV[q.dataset.ef]||q.dataset.ef}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})}),
   put=(c,lift)=>{if(c===o.cur)return;o.cur=c;cd.forEach((q,j)=>{q.classList.toggle('fr',j===c);q.classList.toggle('up',j===c&&!!lift)});if(ct)ct.textContent=`${c+1} / ${n}`;if(o.vis)prev(1)},
   dep=p=>cd.forEach((q,j)=>{const d=Math.max(-2,Math.min(2,j-p))*dir;q.style.setProperty('--d',d.toFixed(3));q.style.setProperty('--e',Math.abs(d).toFixed(3))}),
   lay=l=>{const f=fit();rl.classList.toggle('wft',f);if(f){dep(Math.max(0,o.cur));if(o.cur<0)put(0,l)}else{const p=Math.abs(rl.scrollLeft)/max()*(n-1);dep(p);put(Math.round(p),l)}};
