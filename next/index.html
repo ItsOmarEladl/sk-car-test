@@ -111,6 +111,8 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:0}
 .fmc>span{position:static;padding:14px 18px 18px;background:#0c1a2b}
 [dir=rtl] .tl b{text-align:right}.nb{white-space:nowrap}
 .btn{text-align:center}@media(max-width:600px){.end .act{flex-direction:column;align-items:stretch}.end .act .btn{width:100%;justify-content:center}}
+@media(max-width:600px){#bz .act .btn:first-child,#bz>.btn{width:100%}}#bz .upl{margin-bottom:18px}
+@media(max-width:600px){#bz .btns .btn{width:100%}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -561,7 +563,7 @@ const bgL=(n,wd=isW(innerWidth,innerHeight*.75))=>{const k=wd?'iw':'im',b=BG[n];
 /* the car on that ground */
 function Ride(cv){const s=Stage(cv,{by:.91});let cur=null,old=null,t0=0;const cache2={};s.cy0=.7;
  s.bb=()=>{const W=cv._w,H=cv._h,a=s.d.w/s.d.h,wd=W>H*1.25,w=wd?Math.min(W*.5,H*.6*a,820):Math.min(W*.95,H*.44*a),h=w/a,cx=wd?W*(ltr()?.7:.3):W/2;return[cx-w/2,H*.93-h,w,h]};
- s.cx0=()=>cv._w*(cv._w>cv._h*1.25?(ltr()?.68:.32):META[s.k]?.front==='right'?.64:META[s.k]?.front==='left'?.36:.5);
+ s.cx0=()=>cv._w*(cv._w>cv._h*1.25?(ltr()?.68:.32):META[s.k]?.front==='right'?.6:META[s.k]?.front==='left'?.45:.5);
  const get=n=>{const v=[cv._w,cv._h,cv._q,R.dir,BGV].join(),k=n+v;if(cache2.k!==v){for(const q in cache2)delete cache2[q];cache2.k=v}return cache2[k]||(cache2[k]=bgc(n,cv._w,cv._h,Math.min(cv._q,1.6)))};
  s.pb=(x,W,H,t,tor)=>{if(!cur)return;const e=MO?cl((t-t0)/.6):1,draw=(n,a)=>{x.globalAlpha=a;x.drawImage(get(n),0,0,W,H);x.globalAlpha=1};x.save();if(s.ready&&s.ck>.001){const b=s.bb(),c=s.box(),z=1+(c[2]/b[2]-1)*.6;const ox=b[0]+b[2]*s.cu,oy=b[1]+b[3]*s.cv;x.translate(ox,oy);x.scale(z,z);x.translate(-ox,-oy)}
   if(e<1&&old)draw(old,1);draw(cur,e);x.restore();if(tor){x.fillStyle='rgba(6,4,1,.55)';x.fillRect(0,0,W,H)}};
@@ -593,7 +595,7 @@ const HR=[
 {id:'wash',bg:'wash',m:990,h:['بعد الغسيل، تحت الضوء.','After the wash, under the light.'],q:['من يغسل سيارتك؟','Who washes it?'],o:[['man','عامل البناية','Building cleaner',['الغبار تحت قطعة القماش يترك هذه الدوائر. على الفيلم، الخفيف منها يختفي مع حرارة الشمس.','Dust under a cloth leaves these circles. On film, the light ones fade in the heat of the sun.'],'scratch'],['st','محطة غسيل','Wash station',['الفرش تترك نفس الدوائر. على الفيلم، الخفيف منها يختفي مع حرارة الشمس.','Brushes leave the same circles. On film, the light ones fade in the heat of the sun.'],'scratch'],['me','أنا بنفسي','I do',['حتى مع العناية، الغبار يترك خطوطاً رفيعة. الأفضل أن تبقى في الفيلم، لا في الصبغ.','Even with care, dust leaves fine lines. Better in the film than in the paint.'],'scratch']]},
 {id:'pm',bg:'night',m:1260,h:['كيف تريدها أن تظهر؟','How should it look tonight?'],q:['اختر الشكل، وشاهده عليها','Pick a look and see it on the car'],o:[['gloss','لامع','Gloss',['الأضواء ترسم عليها خطوطاً حادة. لون صبغك يبقى كما هو.','City lights draw sharp lines on it. Your paint colour stays as it is.']],['satin','ساتان','Satin',['خط ضوء واحد ناعم، مثل الحرير.','One soft line of light, like silk.'],'matte'],['matte','مطفي','Matte',['بدون انعكاس. ترى شكل السيارة نفسها.','No reflections. You see the shape of the car itself.'],'matte']]},
 {id:'next',bg:'street',m:1860,h:['وغداً نفس اليوم من جديد.','Tomorrow, the same day again.'],q:['كم سنة ستبقى معك؟','How many years will you keep it?'],o:[[5,'حتى 5 سنوات','Up to 5'],[10,'من 6 إلى 10','6 to 10'],[15,'من 11 إلى 15','11 to 15'],[16,'لن أبيعها','I\'m not selling']]}];
-const OWN=[['way','لم أستلمها','Not delivered yet',['وقت ممتاز. الفيلم يصل قبل أول أثر.','Good timing. The film goes on before the first mark.']],['w','أقل من أسبوع','Under a week',['أفضل وقت هو الآن. الصبغ ما زال بدون أي أثر.','This is the best time. The paint has no marks yet.']],['m','عدة أشهر','A few months',['غالباً عليها آثار رفيعة. نراها معك تحت الضوء قبل أي شيء.','It probably has fine marks by now. We look at them with you under the light first.']],['used','سنة أو أكثر','A year or more',['الفيلم يناسب المستعملة أيضاً. نفحص الصبغ أولاً.','Film suits a used car too. We check the paint first.']]];
+const OWN=[['way','لم أستلمها','Not delivered yet',['وقت ممتاز. الفيلم يصل قبل أول أثر.','Good timing. The film goes on before the first mark.']],['w','أقل من أسبوع','Under a week',['أفضل وقت هو الآن. الصبغ ما زال جديداً.','This is the best time. The paint is still new.']],['m','عدة أشهر','A few months',['غالباً عليها آثار رفيعة. نراها معك تحت الضوء قبل أي شيء.','It probably has fine marks by now. We look at them with you under the light first.']],['used','سنة أو أكثر','A year or more',['الفيلم يناسب المستعملة أيضاً. نفحص الصبغ أولاً.','Film suits a used car too. We check the paint first.']]];
 let RD=null,DI=-1,clkT=0;const V2={},SEEN=()=>C.dy||(C.dy={});
 const col=()=>C.col?pC(C.col):[214,216,217],keyOf=()=>C.k&&META[C.k]?C.k:C.k?'camry':'amggt',setCar=()=>RD.set(keyOf(),C.k?col():[176,180,185],DI>=4||DI===-1?C.fin||'gloss':'gloss');
 const mine=()=>C.car||A('سيارتك','your car');
