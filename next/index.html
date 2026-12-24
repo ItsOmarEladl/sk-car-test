@@ -1332,7 +1332,7 @@ XV.contact=()=>{const d=dxNow();return`<div class="rm"><section class="ct2"><div
 /* ===== our work: the films themselves, standing in space, each with its explanation ===== */
 /* new films, with music and words on screen, in place of the ones that spoke */
 /* music by number; a film names its track in the last field */
-const PV={notyou:'notyou2'};/* previews saved again under a new name */
+const PV={notyou:'notyou2',minute:'minute2'};/* card pictures saved again under a new name */
 const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete'],
 2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/'],
 3:['“Psion” by Quaro','CC BY 4.0, edited','https://freemusicarchive.org/music/Quaro/EP_1573/Quaro_-_Psion'],
@@ -1390,7 +1390,7 @@ const nF=n=>A(n===1?'فيلم واحد':n<11?`${n} أفلام`:`${n} فيلما�
 const arw=(m,c='')=>`<button class="ar ${c}" data-m="${m}" aria-label="${m<0?A('الفيلم السابق','Previous film'):A('الفيلم التالي','Next film')}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"${(m>0)===ltr()?'':' style="transform:scaleX(-1)"'}><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
 const secs=n=>A(n>10?`${n} ثانية`:`${n} ثوان`,`${n} seconds`);
 /* one sheet: a still of its own for every place on the page, and a clear layer over it that lifts */
-const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${im}.webp`)}" alt="" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
+const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${PV[im]||im}.webp`)}" alt="" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
 const wkC=(f,j,n)=>`<article class="cd" data-j="${j}"><button class="sh" data-ef="${f[0]}" aria-label="${A('شاهد: ','Watch: ')+A(EF[f[0]][2],EF[f[0]][3])}">${sheet(f[0],`<i class="py"></i><em>${secs(EF[f[0]][1])}</em>`)}</button><div class="ds"><h3>${A(EF[f[0]][2],EF[f[0]][3])}</h3><p>${A(f[1],f[2])}</p><a href="#contact" data-go="contact" data-bk data-ask="${f[0]}">${A(f[3],f[4])}</a></div></article>`;
 XV.work=()=>`<div class="wkx"><section class="wh0"><div class="w1"><h1 tabindex="-1">${A('شاهد الشغل قبل أن تسمع عنه.','See the work before you hear about it.')}</h1><p>${A(`${FN} فيلماً قصيراً من شغلنا. ابدأ بالسؤال الذي يهمك.`,`${FN} short films of our own work. Start with the question on your mind.`)}</p><button class="wbt all" data-ef="${WALL[0]}">${A('شاهدها واحداً بعد الآخر','Watch them one by one')}</button></div>
 <div class="hal" dir="ltr"><div class="hr3">${[...WQ.map((w,i)=>[w.q,'wq-'+w.id,w.f.length]),[['أين نعمل؟','Where do we work?'],'wq-shop',1]].map((o,i)=>`<button class="hpl" data-to="${o[1]}" data-i="${i}">${sheet('h'+i,`<b dir="auto">${A(...o[0])}<small>${nF(o[2])}</small></b>`,0)}</button>`).join('')}</div></div><div class="hn">${arw(-1)}${arw(1)}</div></section>
