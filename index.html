@@ -390,28 +390,29 @@ dialog.pla::backdrop{background:#05090be6}
 .hpl .fc:after{content:"";position:absolute;inset:0;background:linear-gradient(#060c0f00 40%,#060c0f 72%)}.hpl .pf{display:none}
 .hpl b{position:absolute;inset:auto 0 0;padding:0 16px 20px;font-size:22px;font-weight:500;line-height:1.25;text-align:start;text-wrap:balance}[lang=ar] .hpl b{line-height:1.4}
 .hpl b:after{content:"";display:block;width:34px;height:2px;background:var(--red);margin-top:12px}
-/* the pile */
-.wkq{padding:66px 0 60px;background:var(--fl);scroll-margin-top:0}.wkq.pw{background:#f1efe9;color:#14211f}.wqg{display:grid;gap:26px}.wkq h2{max-width:11em}
-.wdk{--sw:min(60vw,37svh);--v:1;position:relative;height:calc(var(--sw)*1.6);perspective:calc(var(--sw)*4.2);touch-action:pan-y;user-select:none;-webkit-user-select:none}.rv .wdk{--v:-1}
-.st3{pointer-events:none;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--p,0)*9deg)) rotateY(calc((var(--p,0)*-26deg + var(--dx,0)*24deg)*var(--v)))}
-.sh{pointer-events:auto;position:absolute;top:0;left:calc(50% - var(--sw)*.72);width:var(--sw);height:calc(var(--sw)*1.6);padding:0;color:#fff;transform:translate3d(calc((var(--d)*var(--of,.36) + var(--dx,0)*.5*var(--v))*var(--sw)*var(--v)),calc(var(--d)*var(--sw)*-.012),calc(var(--d)*var(--sw)*-.62 + 2px)) rotateY(calc(var(--d)*-7deg*var(--v)));transition:transform .8s var(--out),opacity .4s}.rv .sh{left:auto;right:calc(50% - var(--sw)*.72)}
-.dr .sh{transition-duration:0s}
-.sh .fc{box-shadow:0 30px 60px -18px #000c}.pw .sh .fc{box-shadow:0 26px 50px -20px #10252ba8}
-.sh .fc:after{content:"";position:absolute;inset:0;background:#060c0f;opacity:calc(min(var(--d),3)*.2);transition:opacity .6s}
+/* the groups: one row, one shape of sheet for each question */
+.wkq{padding:66px 0 60px;background:var(--fl);scroll-margin-top:0}.wkq.pw{background:#f1efe9;color:#14211f}.wkq h2{max-width:11em}.wqg{display:grid;gap:26px}
+.ar{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:4px;background:#f3f1ec;color:#0b1417;transition:transform .14s,background .2s}.ar:active{transform:scale(.93)}.pw .nv .ar,.pw .ov{background:#14211f;color:#f3f1ec}
+.gh{display:flex;flex-direction:column;gap:10px}.nv{display:flex;align-items:center;gap:10px}.nv .ar{display:none}.wct{display:flex;align-items:baseline;gap:14px;font-size:17px}.wct b{font-weight:500}.wct i{font-style:normal;color:var(--mu);font-variant-numeric:tabular-nums}.pw .wct i{color:#4c5a58}
+.wrw{position:relative;margin:22px calc(var(--pad)*-1) 0}.ov{position:absolute;z-index:3;left:10px;top:calc(14px + var(--cw)*var(--rt)/2 - 26px);box-shadow:0 8px 22px #0009}.ov.nx{left:auto;right:10px}[dir=rtl] .ov{left:auto;right:10px}[dir=rtl] .ov.nx{right:auto;left:10px}
+.wrl{display:flex;gap:var(--gp,14px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px var(--ps,calc(50vw - var(--cw)/2)) 26px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.wrl::-webkit-scrollbar{display:none}
+.cd{flex:none;width:var(--cw);scroll-snap-align:center;--d:0;--e:0}
+.sh{position:relative;display:block;width:100%;aspect-ratio:1/var(--rt);padding:0;color:#fff;transform:perspective(1000px) translateZ(calc(var(--e)*var(--tz,-70px))) rotateY(calc(var(--d)*var(--ry,-17deg)))}.wft .sh{transition:transform .7s var(--out)}
+.wkx .cd .fc img,.wkx .cd .fc video{inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.wkx .cd .fc video{object-position:50% 36%}
+.sh .fc{box-shadow:0 26px 50px -20px #000c}.pw .sh .fc{box-shadow:0 22px 40px -20px #10252ba8}.sh .fc:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,#060c0fb0)}
+.sh em{position:absolute;left:14px;bottom:14px;font-style:normal;font-size:15px;line-height:1.3;text-shadow:0 1px 6px #000}
+.ds{padding-top:16px}.ds h3{font-size:22px;font-weight:500;line-height:1.25}[lang=ar] .ds h3{line-height:1.45}.ds p{margin-top:6px;font-size:17px;line-height:1.5}[lang=ar] .ds p{line-height:1.7}.ds a{display:inline-flex;align-items:center;min-height:48px;margin-top:4px;color:inherit;font-size:17px;font-weight:500;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:7px}
+.g-under{--cw:min(64vw,40svh);--rt:1.72;--gp:20px}.g-hands{--cw:84vw;--rt:.8;--ry:-9deg;--tz:-30px}.g-life{--cw:46vw;--rt:1.25;--ps:20px;--gp:14px;--ry:-7deg;--tz:-14px}.g-life .wrl{scroll-snap-type:none}.g-life .ds h3{font-size:18px}.g-life .ds p,.g-life .ds a{font-size:16px}.g-after{--cw:74vw;--rt:1;--ry:-13deg;--tz:-50px}
 /* the clear layer: it lies on every film and lifts off the one in front */
 .pf{position:absolute;inset:0;border-radius:4px;pointer-events:none;transform-origin:50% 0;background:linear-gradient(112deg,#ffffff0d 18%,#ffffff5c 34%,#ffffff14 42%,#ffffff0d 58%,#ffffff40 66%,#ffffff0a 74%),#bfe4f014;box-shadow:inset 0 0 0 1px #ffffff52,inset 3px 0 0 #bfe4f040}
 .fr.up .pf{animation:lift 1.35s .12s cubic-bezier(.5,.05,.2,1) both}@keyframes lift{0%{transform:perspective(900px);opacity:1}45%{transform:perspective(900px) translateZ(20px) rotateX(20deg) rotateZ(-2deg);opacity:1}100%{transform:perspective(900px) translate3d(0,-16%,90px) rotateX(82deg) rotateZ(-7deg);opacity:0}}
-.py{position:absolute;right:14px;bottom:14px;width:50px;height:50px;border-radius:4px;background:#f3f1ec;opacity:0;transition:opacity .3s,transform .16s}.fr .py{opacity:1}.py:after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:9px solid transparent;border-left:15px solid #c00030;border-right:0;transform:translateX(2px)}.fr:active .py{transform:scale(.94)}
+.py{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:4px;background:#f3f1ec;transition:transform .16s}.py:after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:9px solid transparent;border-left:15px solid #c00030;border-right:0;transform:translateX(2px)}.sh:active .py{transform:scale(.94)}
 /* its explanation */
-.wxs{display:grid}.wex{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s}.wex.on{visibility:visible;opacity:1}
-.wex h3{font-size:25px;font-weight:400;line-height:1.22}[lang=ar] .wex h3{font-weight:500;line-height:1.4}.wkt p{margin-top:10px;font-size:18px;line-height:1.5;max-width:31em}[lang=ar] .wkt p{line-height:1.7}.wkt .mn{color:var(--ch)}.pw .wkt .mn{color:#7a5200}
+.wkt p{margin-top:10px;font-size:18px;line-height:1.5;max-width:31em}[lang=ar] .wkt p{line-height:1.7}.wkt .mn{color:var(--ch)}.pw .wkt .mn{color:#7a5200}
 .wac,.wkx .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px}.wbt{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 20px;border-radius:4px;box-shadow:inset 0 0 0 1.5px currentColor;font-size:17px;font-weight:500;transition:transform .14s}.wbt:active{transform:scale(.97)}.wbt small{font-size:15px;font-weight:400;opacity:.8}.wkx .lk{display:inline-flex;align-items:center;min-height:48px;color:inherit;text-underline-offset:5px;font-size:17px}
-.wls{margin-top:20px;border-top:1px solid var(--ln)}.pw .wls{border-color:#cfcabd}.sh.bk{opacity:0;pointer-events:none}.wls.fo [data-j]:nth-child(n+6){display:none}.wls:not(.fo) .mor{display:none}.wls .mor{font-weight:500;text-decoration:underline;text-underline-offset:5px}
 .wkx .btn{border-radius:4px}.wac .btn{text-align:start}.fr0{flex-basis:100%;font-size:15px;color:var(--mu)}.pw .fr0{color:#4c5a58}.pla .clo{color:#fff;min-height:48px;padding:0 18px;font-size:16px;text-decoration:underline;text-underline-offset:5px}.pla .btn{border-radius:4px}
-.wls button{position:relative;display:block;width:100%;min-height:50px;padding:10px 0;text-align:start;font-size:17px;line-height:1.35;color:var(--mu);border-bottom:1px solid var(--ln);transition:color .2s,padding .3s var(--out)}.pw .wls button{color:#4c5a58;border-color:#cfcabd}.wls [aria-pressed=true]{color:var(--on);padding-inline-start:16px}.pw .wls [aria-pressed=true]{color:#14211f}.wls [aria-pressed=true]:before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:3px;background:var(--red)}
-.pw .wls [aria-pressed=true]{color:#14211f;font-weight:500}.wls [aria-pressed=true]{font-weight:500}
 /* the workshop, the booking and the album */
-.wsp .sh{left:calc(50% - var(--sw)*.5)}.wkx .wsp{padding-bottom:60px}.wsp .act{flex-direction:row!important}.alb{display:flex;align-items:center;gap:22px;margin-top:34px;padding:18px 0;border-block:1px solid var(--ln);width:100%;text-align:start}.alb b{display:block;font-size:20px;font-weight:500}.alb small{display:block;margin-top:3px;color:var(--mu);font-size:15px}
+.wsp{--cw:min(64vw,40svh);--rt:1.72;--gp:0px}.wsp .wdk{margin:0 calc(var(--pad)*-1)}.wkx .wsp{padding-bottom:60px}.wsp .act{flex-direction:row!important}.alb{display:flex;align-items:center;gap:22px;margin-top:34px;padding:18px 0;border-block:1px solid var(--ln);width:100%;text-align:start}.alb b{display:block;font-size:20px;font-weight:500}.alb small{display:block;margin-top:3px;color:var(--mu);font-size:15px}
 .ap{position:relative;flex:none;width:118px;height:84px;perspective:420px;transform-style:preserve-3d}.ap img{position:absolute;inset:0;width:104px;height:76px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 2px #f3f1ec,0 8px 18px #000a;transition:transform .45s var(--out)}.ap img:nth-child(1){transform:translate3d(16px,-2px,-30px) rotateY(-16deg) rotateZ(5deg)}.ap img:nth-child(2){transform:translate3d(6px,3px,-12px) rotateY(-10deg) rotateZ(-4deg)}.ap img:nth-child(3){transform:rotateY(-6deg) rotateZ(1deg)}
 @media(hover:hover){.alb:hover .ap img:nth-child(1){transform:translate3d(34px,-8px,-30px) rotateY(-20deg) rotateZ(12deg)}.alb:hover .ap img:nth-child(2){transform:translate3d(14px,0,-12px) rotateY(-12deg) rotateZ(-8deg)}}
 .mus{margin-top:44px!important;color:var(--mu);font-size:14px}.mus a{color:inherit}
@@ -419,9 +420,20 @@ dialog.pla::backdrop{background:#05090be6}
 .pla .cr{margin:0;color:#c9d2d4;font-size:13px;text-align:center;max-width:92vw}
 @media(min-width:900px){.wkx h1,[lang=ar] .wkx h1{font-size:clamp(46px,4.4vw,66px)}.wkx h2,[lang=ar] .wkx h2{font-size:52px}.wh0{padding-top:132px}.wh0 p{font-size:21px}
 .hal{--hw:min(15.6vw,31svh);--R:calc(var(--hw)*4);--th:15.4;min-height:calc(var(--hw)*1.6 + 90px)}.hpl b{font-size:clamp(20px,1.7vw,27px);padding:0 20px 24px}
-.wkq{padding:110px 0}.wqg{grid-template:"d h" auto "d t" 1fr/1.1fr 1fr;gap:30px 70px}.rv .wqg{grid-template:"h d" auto "t d" 1fr/1fr 1.1fr}.wkq h2{grid-area:h;align-self:end}.wdk{grid-area:d;--sw:min(25vw,45svh);--of:.27;align-self:center}.sh{left:0}.rv .sh{right:0}.wsp .sh{left:calc(50% - var(--sw)*.5)}.wkt{grid-area:t}.wex h3{font-size:32px}.wkt p{font-size:20px}.wls{margin-top:34px}.wls button{font-size:18px;min-height:54px}.ap{width:158px;height:110px}.ap img{width:140px;height:100px}.alg .gr{grid-template-columns:repeat(6,1fr);gap:6px;padding:0 48px 40px}.alg .gr span{font-size:14px;padding:26px 10px 8px}}
-@media(prefers-reduced-motion:reduce){.hr3,.sh,.wls button{transition:none}.hr3.in{animation:none}.fr.up .pf{animation:none;opacity:0}}
+.wkq{padding:110px 0}.wqg{grid-template:"d h" auto "d t" 1fr/1fr 1.1fr;gap:26px 80px}.wsp h2{grid-area:h;align-self:end}.wsp .wdk{grid-area:d;margin:0}.wkt{grid-area:t}.wkt p{font-size:20px}
+.nv .ar{display:grid}.ov,.hn{display:none}.wrw{margin:0}.wrl{padding:14px 0 26px;--gp:28px;scroll-snap-type:none}.ds h3{font-size:23px}.ds p{font-size:18px}.fr .ds h3:after{width:46px}.wct{margin-inline-end:16px;font-size:19px}
+.gw{display:grid;gap:34px}.gh{flex-direction:row;justify-content:space-between;align-items:end}
+.g-under{--ry:-13deg}.g-under .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-under .gh,.g-after .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-under .cd{width:calc((100% - 56px)/3)}.g-under .sh{aspect-ratio:1/1.5}
+.g-hands .wrl{display:grid;grid-template-columns:1.18fr 1fr;gap:26px 60px;overflow:visible}.g-hands .cd{width:auto;display:grid;grid-template-columns:44% 1fr;gap:26px;align-items:center}.g-hands .cd:first-child{grid-row:1/span var(--rs,3);display:block;align-self:start;position:sticky;top:96px}.g-hands .cd:not(:first-child) .ds{padding:0}.g-hands .cd:first-child h3{font-size:32px}.g-hands{--ry:-3deg;--tz:-10px}
+.g-life .wrl{--gp:22px}.g-life .cd{width:calc((100% - 88px)/5)}.g-life .cd:nth-child(even){padding-top:52px}.g-life .ds h3{font-size:20px}.g-life .ds p,.g-life .ds a{font-size:17px}
+.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
+.ap{width:158px;height:110px}.ap img{width:140px;height:100px}.alg .gr{grid-template-columns:repeat(6,1fr);gap:6px;padding:0 48px 40px}.alg .gr span{font-size:14px;padding:26px 10px 8px}}
+@media(prefers-reduced-motion:reduce){.hr3,.wft .sh{transition:none}.hr3.in{animation:none}.fr.up .pf{animation:none;opacity:0}}
 .pla:has(.clo) video{height:min(70svh,calc(92vw*16/9))}
+/* the player on our work: arrows, name and place in the list */
+.pla.ls{gap:8px}.pla.ls video:not(:fullscreen){object-fit:cover}.pla.ls video{height:min(calc(100svh - 270px),calc(92vw*16/9))}.pn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(92vw,420px);color:#fff;text-align:center}.pn p{margin:0;font-size:17px;line-height:1.35}.pn b{display:block;font-weight:500}.pn span{color:#c9d2d4;font-size:15px}
+.hn{display:flex;justify-content:center;gap:12px;padding:0 0 26px}.wh0 .all{margin-top:18px}.hpl small{display:block;margin-top:4px;font-size:16px;font-weight:400;color:#d9dfe0}
+@media(min-width:900px){.hn{display:none}.pla.ls .pn .ar{position:fixed;top:calc(50% - 34px);width:68px;height:68px;inset-inline-start:calc(50% - 390px)}.pla.ls .pn .ar:last-child{inset-inline-start:auto;inset-inline-end:calc(50% - 390px)}.pn{justify-content:center}.pla.ls video{height:calc(100svh - 230px)}}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <header id="top"></header><main id="main"></main><div id="modal" hidden></div>
 <script>{
@@ -898,7 +910,17 @@ const EF={scratch:['s-scratches',12,'الخدوش تخرج مع الفيلم، �
 const EOFF=new Set();
 const fmB=k=>EOFF.has(k)?'':`<button class="fmc" data-ef="${k}"><img src="${UR(`f/${EF[k][0]}_b.webp`)}?v=4" alt="" width="720" height="900" loading="lazy"><span><i></i><b>${A(EF[k][2],EF[k][3])}<small>${A(EF[k][4]?`${EF[k][1]} ثانية، موسيقى وكتابة`:`${EF[k][1]} ثانية، بالإنجليزي`,EF[k][4]?`${EF[k][1]} seconds, music and words`:`${EF[k][1]} seconds, with sound`)}</small></b></span></button>`;
 const fmb=k=>EOFF.has(k)?'':`<button class="fmb" data-ef="${k}"><span class="im"><img src="${UR(`f/${EF[k][0]}.webp`)}" alt="" width="64" height="64"></span><span>${A(EF[k][2],EF[k][3])}<small>${A(EF[k][4]?`فيديو ${EF[k][1]} ثانية، موسيقى وكتابة`:`فيديو ${EF[k][1]} ثانية، بالإنجليزي`,EF[k][4]?`${EF[k][1]} second film, music and words`:`${EF[k][1]} second film, with sound`)}</small></span></button>`;
-document.addEventListener('click',e=>{let q=e.target.closest('[data-ef]');if(!q)return;const k=q.dataset.ef,d=document.createElement('dialog');d.className='pla';d.innerHTML=`<video controls playsinline autoplay src="${UR(`f/${EF[k][0]}.mp4?v=4`)}" poster="${UR(`f/${EF[k][0]}.webp`)}"></video>${EFC[k]?`<a class="btn" href="#contact" data-go="contact" data-bk data-ask="${k}">${A(...EFC[k])}</a>`:''}<button class="${EFC[k]?'clo':'btn'}" autofocus>${A('إغلاق الفيديو','Close the film')}</button>${MUS[EF[k][4]]?`<p class="cr" dir="ltr">Music: ${MUS[EF[k][4]][0]}, ${MUS[EF[k][4]][1]}.</p>`:''}`;d.setAttribute('aria-label',A(EF[k][2],EF[k][3]));document.body.append(d);d.showModal();{const b=(q.classList.contains('wbt')&&q.closest('.wq')?.querySelector('.sh.fr')||q).getBoundingClientRect(),v=$('video',d),c=v.getBoundingClientRect();if(MO&&c.width&&b.width>60)v.animate([{transform:`perspective(1100px) translate(${b.left+b.width/2-c.left-c.width/2}px,${b.top+b.height/2-c.top-c.height/2}px) scale(${Math.min(1,b.height/c.height)}) rotateY(${ltr()?-28:28}deg)`,opacity:.4},{transform:'perspective(1100px)',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})}$('button',d).onclick=()=>d.close();const go=$('[data-ask]',d);if(go)go.addEventListener('click',()=>{q=null;d.close()});d.onclick=x=>{if(x.target===d)d.close()};d.onclose=()=>{$('video',d).pause();d.remove();q&&q.focus();if(q&&$('.wkx')){PPD=2;popGo()}};$('video',d).play?.().catch(()=>{})});
+document.addEventListener('click',e=>{let q=e.target.closest('[data-ef]');if(!q)return;let k=q.dataset.ef;const k0=k,L=q.closest('.wkx')?WALL:null,d=document.createElement('dialog');d.className='pla'+(L?' ls':'');
+ const draw=()=>{d.innerHTML=`<video controls playsinline autoplay src="${UR(`f/${EF[k][0]}.mp4?v=4`)}" poster="${UR(`f/${EF[k][0]}.webp`)}"></video>${L?`<div class="pn">${arw(-1)}<p><b>${A(EF[k][2],EF[k][3])}</b><span dir="ltr">${L.indexOf(k)+1} / ${L.length}</span></p>${arw(1)}</div>`:''}${EFC[k]?`<a class="btn" href="#contact" data-go="contact" data-bk data-ask="${k}">${A(...EFC[k])}</a>`:''}<button class="${EFC[k]?'clo':'btn'}" data-x autofocus>${A('إغلاق الفيديو','Close the film')}</button>${MUS[EF[k][4]]?`<p class="cr" dir="ltr">Music: ${MUS[EF[k][4]][0]}, ${MUS[EF[k][4]][1]}.</p>`:''}`;d.setAttribute('aria-label',A(EF[k][2],EF[k][3]))},
+ run=()=>$('video',d).play?.().catch(()=>{}),
+ step=m=>{$('video',d).pause();k=L[(L.indexOf(k)+m+L.length)%L.length];draw();const s=m*(ltr()?1:-1);if(MO)$('video',d).animate([{transform:`perspective(1100px) translateX(${s*70}px) rotateY(${s*-24}deg)`,opacity:.2},{transform:'perspective(1100px)',opacity:1}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});run();$(`.pn [data-m="${m}"]`,d).focus()};
+ draw();document.body.append(d);d.showModal();
+ {const b=q.getBoundingClientRect(),v=$('video',d),c=v.getBoundingClientRect();if(MO&&c.width&&b.width>60)v.animate([{transform:`perspective(1100px) translate(${b.left+b.width/2-c.left-c.width/2}px,${b.top+b.height/2-c.top-c.height/2}px) scale(${Math.min(1,b.height/c.height)}) rotateY(${ltr()?-28:28}deg)`,opacity:.4},{transform:'perspective(1100px)',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})}
+ d.onclick=x=>{const t=x.target;if(t===d||t.closest('[data-x]'))return d.close();if(t.closest('[data-ask]')){q=null;return d.close()}const m=t.closest('.ar');if(m)step(+m.dataset.m)};
+ if(L){d.onkeydown=x=>{if(x.target.matches('video')||!/^Arrow(Left|Right)$/.test(x.key))return;x.preventDefault();step((x.key==='ArrowRight')===ltr()?1:-1)};
+  let sx=0,sy=0,ok=0;d.addEventListener('touchstart',x=>{const p=x.touches[0],r=$('video',d).getBoundingClientRect();sx=p.clientX;sy=p.clientY;ok=x.touches.length===1&&!(p.clientY>r.bottom-90&&p.clientY<r.bottom)},{passive:true});
+  d.addEventListener('touchend',x=>{const p=x.changedTouches[0],m=p.clientX-sx;if(ok&&Math.abs(m)>55&&Math.abs(m)>1.6*Math.abs(p.clientY-sy))step((m<0)===ltr()?1:-1)})}
+ d.onclose=()=>{$('video',d).pause();d.remove();if(!q)return;if(L&&k!==k0&&WKG)WKG(k);else q.focus();if($('.wkx')){PPD=2;popGo()}};run()});
 let RD=null,DI=-1,clkT=0;const V2={},SEEN=()=>C.dy||(C.dy={});
 const col=()=>C.col?pC(C.col):[214,216,217],keyOf=()=>C.k&&META[C.k]?C.k:C.k?'camry':'gclass',setCar=()=>RD.set(keyOf(),C.k?col():[228,230,230],DI>=5?C.fin||'gloss':'gloss');
 const mine=()=>C.car||A('سيارتك','your car');
@@ -1310,7 +1332,8 @@ XV.contact=()=>{const d=dxNow();return`<div class="rm"><section class="ct2"><div
 /* ===== our work: the films themselves, standing in space, each with its explanation ===== */
 /* new films, with music and words on screen, in place of the ones that spoke */
 /* music by number; a film names its track in the last field */
-const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete']};
+const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete'],
+2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/']};
 for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
@@ -1318,6 +1341,8 @@ for(const[k,f,s,a,e,m=1]of[
 ['hand','hands',21,'أفضل شغله لن تراه','You will never see his best work'],
 ['quiet','quiet',18,'ثانية لا يتكلم فيها أحد','For this second nobody talks'],
 ['patient','patient',18,'المريض مستيقظ','The patient is awake'],
+['parts','parts',18,'عُدّ القطع على الأرض','Count the parts on the floor'],
+['yes','yes',36,'ثلاثة يقولون نعم','Three yeses',2],
 ['desert','desert',17,'الصحراء توقّع على كل شيء','The desert signs everything'],
 ['photo','photo',18,'الكل يريد صورة معها','Everyone wants a photo with her'],
 ['belt','august',18,'أحد كان يجلس في سيارتك','Someone’s been sitting in your car'],
@@ -1329,42 +1354,46 @@ for(const[k,f,s,a,e,m=1]of[
 ['buyer','buyer',18,'يوماً ما سينحني شخص غريب هنا','One day a stranger will kneel here'],
 ['shop','tonight',17,'لا شيء هنا ينتهي الليلة','Nothing here ends tonight']])EF[k]=['n-'+f,s,a,e,m];
 /* four questions a customer asks; each film sits under the one it answers.
-   what you see, then what it means for him, then where to go next */
+   one row = film, what it is about in one breath, where to go next. a new film is one more row */
 const WQ=[
 {id:'under',q:['ماذا يوجد تحت الفيلم؟','What is under the film?'],f:[
- ['alfa','وصلت Alfa Romeo بفيلم قديم متشقق. أزلناه، وبدأنا من جديد باليد، حافة بعد حافة.','An Alfa Romeo came in with old film, cracked all over. We took it off and started again by hand, edge by edge.','قبل أن تدفع، اسأل كيف يكون شكل الفيلم بعد خمس سنوات.','Before you pay, ask how the film will look in five years.','افحصوا الفيلم الذي على سيارتي','Check the film already on my car'],
- ['scratch','باب Renault رمادي عليه خدوش كثيرة. نزيل الفيلم أمامك، من البداية إلى النهاية.','A grey Renault, covered in scratches. The film comes off in front of you, from start to end.','هنا كانت الخدوش في الفيلم، والصبغ تحته نظيف.','Here the scratches were in the film. The paint under it was clean.','خدش في الفيلم أم في الصبغ؟ افحصوه لي','Is my scratch in the film or the paint?'],
- ['late','فيلم قديم يخرج قطعة بعد قطعة، ثم سيارة BMW بنفسجية.','Old film coming off piece by piece, then a purple BMW.','السيارة القديمة يمكن حمايتها أيضاً. نفحص الصبغ أولاً، ونقول لك ما وجدناه.','An older car can still be protected. We check the paint first and tell you what we find.','افحصوا سيارتي القديمة','Check my older car']]},
+ ['alfa','فيلم قديم متشقق على Alfa Romeo. أزلناه، وبدأنا من جديد باليد.','Old, cracked film on an Alfa Romeo. We took it off and started again by hand.','افحصوا الفيلم الذي على سيارتي','Check the film already on my car'],
+ ['scratch','باب Renault مليء بالخدوش. يخرج الفيلم، والصبغ تحته نظيف.','A Renault door full of scratches. The film comes off, and the paint under it is clean.','خدش في الفيلم أم في الصبغ؟','Is my scratch in the film or the paint?'],
+ ['late','فيلم قديم يخرج قطعة بعد قطعة. نفحص الصبغ أولاً، ونقول لك ما وجدناه.','Old film comes off piece by piece. We check the paint first and tell you what we find.','افحصوا سيارتي القديمة','Check my older car']]},
 {id:'hands',q:['كيف يُركّب الفيلم؟','How does the film go on?'],f:[
- ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. صوّرناه على MG خضراء وLeopard رمادية.','Water, then the film, then the hand that hides the edge. Filmed on a green MG and a grey Leopard.','عندما تزورنا، انظر إلى الزوايا أولاً. هناك يظهر الشغل السريع.','When you visit, look at the corners first. That is where a rushed job shows.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself'],
- ['quiet','فريق واحد يركّب الفيلم على Deepal G318.','One team fitting the film on a Deepal G318.','السيارة الكاملة تأخذ من يومين إلى 3 أيام. ويمكنك أن تحضر وتشاهد.','A full car takes 2 to 3 days, and you can be there to watch.','أختار يوماً لسيارتي','Pick a day for my car'],
- ['patient','التركيب كأنه عملية: قفازات، وماء، والفيلم، وجلد جديد. أربع سيارات مختلفة، آخرها Xiaomi.','The fitting, told like an operation: gloves, water, the sheet, new skin. Four different cars, the last one a Xiaomi.','لا نفك أي قطعة من السيارة أثناء الشغل.','Nothing is taken off the car while we work.','أروني كيف تعملون','Show me how you work']]},
+ ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. عندما تزورنا، انظر إلى الزوايا أولاً.','Water, then the film, then the hand that hides the edge. When you visit, look at the corners first.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself'],
+ ['quiet','فريق واحد على Deepal G318. السيارة الكاملة تأخذ من يومين إلى 3 أيام.','One team on a Deepal G318. A full car takes 2 to 3 days.','أختار يوماً لسيارتي','Pick a day for my car'],
+ ['patient','التركيب كأنه عملية: قفازات، وماء، ثم جلد جديد.','The fitting, told like an operation: gloves, water, new skin.','أروني كيف تعملون','Show me how you work'],
+ ['parts','Leopard 8 في ورشتنا. المقبض والمرآة والمصباح في مكانها، ونحن نعمل حولها.','A Leopard 8 in our workshop. Handle, mirror and headlight stay on, and we work around them.','أريد أن أحضر التركيب','I want to watch the fitting'],
+ ['yes','سيارتك جاهزة، لكن ثلاثة يقولون نعم قبل أن تستلمها. الأخير هو أنت.','Your car is finished, but three people say yes before you drive it. The last one is you.','أريد أن أفحصها قبل أن أوقّع','I want to check it before I sign']]},
 {id:'life',q:['أين تعيش سيارتك؟','Where does your car live?'],f:[
- ['desert','Prado بيضاء عليها فيلم TAKAI من شغلنا، وسط الصحراء.','A white Prado with our TAKAI film on it, out in the desert.','الرمل والحصى الصغير يصلان إلى الفيلم قبل الصبغ.','Sand and small stones reach the film before the paint.','ماذا تحتاج سيارتي للصحراء؟','What does my car need for the desert?'],
- ['photo','الكل يتصوّر مع Urus البيضاء، ثم يستند عليها أحدهم. لقطة التركيب على Leopard 8.','Everyone wants a photo with the white Urus, and then someone leans on her. The fitting shot is a Leopard 8.','اللمس اليومي يقع على الفيلم، لا على الصبغ.','Everyday touching lands on the film, not on the paint.','أي أجزاء أحمي أولاً؟','Which parts should I cover first?'],
- ['belt','المقود حار، والكرسي محجوز. اسمه أغسطس. ثم نركّب العزل على الزجاج.','The wheel is hot and the seat is taken. His name is August. Then heat film goes on the glass.','هذا فيلم للزجاج، وليس لحماية الصبغ. نراجع معك الدرجة المسموحة قبل التركيب.','This film is for the glass, not the paint. We check the allowed shade with you before fitting.','أي درجة تناسب سيارتي؟','Which shade suits my car?'],
- ['night','الساعة 2 ليلاً. GMC في الكراج، ونظرة أخيرة قبل النوم.','2 AM. A GMC in the garage, and one last look before bed.','تنظر إليها كل ليلة؟ تعال، ننظر إليها معاً تحت ضوء الورشة.','You look at her every night? Come and look with us, under the workshop lights.','انظروا إلى سيارتي معي','Look at my car with me'],
- ['sea','ملح وموج وقارب لا يقف. وفريقنا يركّب عليه الفيلم متراً بعد متر.','Salt, waves and a boat that never stands still. Our team fits the film on it, metre by metre.','نعم، نحمي القوارب أيضاً. احكِ لنا عن قاربك.','Yes, we protect boats too. Tell us about yours.','أسأل عن قاربي','Ask about my boat']]},
+ ['desert','Prado عليها فيلمنا. الرمل يصل إلى الفيلم قبل الصبغ.','A Prado with our film on it. The sand reaches the film before the paint.','ماذا تحتاج سيارتي للصحراء؟','What does my car need for the desert?'],
+ ['photo','الكل يتصوّر مع Urus، ثم يستند عليها أحدهم.','Everyone takes a photo with the Urus. Then someone leans on her.','أي أجزاء أحمي أولاً؟','Which parts should I cover first?'],
+ ['belt','المقود حار والكرسي محجوز. هذا عزل للزجاج، لا للصبغ.','The wheel is hot and the seat is taken. This one is heat film for the glass, not the paint.','أي درجة تناسب سيارتي؟','Which shade suits my car?'],
+ ['night','الساعة 2 ليلاً. GMC، ونظرة أخيرة قبل النوم.','2 AM. A GMC, and one last look before bed.','انظروا إلى سيارتي معي','Look at my car with me'],
+ ['sea','ملح وموج، ولا مكان للوقوف. نعم، نحمي القوارب أيضاً.','Salt, waves and nowhere to park. Yes, we protect boats too.','أسأل عن قاربي','Ask about my boat']]},
 {id:'after',q:['كيف ستبدو بعدها؟','How will it look after?'],f:[
- ['wrong','Maserati رمادية عليها فيلم. حاول أن تجده.','A grey Maserati with film on it. Try to find it.','الفيلم الجيد لا تراه. انظر إلى الحواف، لا إلى الوسط.','You should not notice good film. Look at the edges, not the middle.','أبحث عن الحواف بنفسي','Let me look for the edges'],
- ['matte','Maserati لامعة وHaval مطفية. سيارتان مختلفتان.','A gloss Maserati and a matte Haval. Two different cars.','نركّب الاثنين. أمسك الاثنين بيدك قبل أن تختار.','We do both. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
- ['black','Peugeot سوداء، وكل ما يظهر على الأسود. البيضاء للنكتة فقط، والتركيب على سيارة داكنة أخرى.','A black Peugeot and everything that black shows. The white car is only there for the joke, and the fitting is on another dark car.','الخدوش الخفيفة في الفيلم تلتئم مع حرارة الشمس. العميقة لا.','Light scratches in the film close with the heat of the sun. Deep cuts do not.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
- ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. السيارة Forthing، والتركيب على سيارة أخرى.','A buyer with a phone light, looking for one scratch. The car is a Forthing, and the fitting is on another car.','إذا بعت سيارتك، ينتقل الضمان إلى المالك الجديد.','If you sell the car, the warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper']]}];
-const EFC=Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[5],f[6]]]))),askL=()=>C.ask&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WQ.reduce((n,w)=>n+w.f.length,1);
+ ['wrong','Maserati عليها فيلم. حاول أن تجد حافته.','A Maserati with film on it. Try to find the edge.','أبحث عن الحواف بنفسي','Let me look for the edges'],
+ ['matte','Maserati لامعة وHaval مطفية. أمسك الاثنين قبل أن تختار.','A gloss Maserati and a matte Haval. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
+ ['black','Peugeot سوداء، وكل ما يظهر على الأسود بعد كل غسلة.','A black Peugeot, and everything that black shows after every wash.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
+ ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. وضمانك ينتقل إلى المالك الجديد.','A buyer with a phone light, looking for one scratch. Your warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper']]}];
+const WALL=[...WQ.flatMap(w=>w.f.map(f=>f[0])),'shop'],EFC={...Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[3],f[4]]]))),shop:['احجز الفحص المجاني','Book the free inspection']},askL=()=>C.ask&&C.ask!=='shop'&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WALL.length;
+const nF=n=>A(n===1?'فيلم واحد':n<11?`${n} أفلام`:`${n} فيلماً`,n===1?'1 film':`${n} films`);
+/* one arrow, turned by the reading direction */
+const arw=(m,c='')=>`<button class="ar ${c}" data-m="${m}" aria-label="${m<0?A('الفيلم السابق','Previous film'):A('الفيلم التالي','Next film')}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"${(m>0)===ltr()?'':' style="transform:scaleX(-1)"'}><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
 const secs=n=>A(n>10?`${n} ثانية`:`${n} ثوان`,`${n} seconds`);
-/* one sheet: the film on screen, and a clear layer over it that lifts */
-const sheet=(k,at,lz=1)=>`<span class="fc"><img src="${UR(`f/${EF[k][0]}_s.webp`)}" alt="" width="540" height="960" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
-XV.work=()=>`<div class="wkx"><section class="wh0"><div class="w1"><h1 tabindex="-1">${A('شاهد الشغل قبل أن تسمع عنه.','See the work before you hear about it.')}</h1><p>${A(`${FN} فيلماً قصيراً من شغلنا. ابدأ بالسؤال الذي يهمك.`,`${FN} short films of our own work. Start with the question on your mind.`)}</p></div>
-<div class="hal" dir="ltr"><div class="hr3">${[...WQ.map((w,i)=>[w.f[0][0],w.q,'wq-'+w.id]),['shop',['أين نعمل؟','Where do we work?'],'wq-shop']].map((o,i)=>`<button class="hpl" data-to="${o[2]}" data-i="${i}">${sheet(o[0],`<b dir="auto">${A(...o[1])}</b>`,0)}</button>`).join('')}</div></div></section>
-${WQ.map((w,i)=>`<section class="wkq ${i%2?'pw':''} ${i%2?'rv':''}" id="wq-${w.id}" data-w="${i}"><div class="w1 wqg"><h2 tabindex="-1">${A(...w.q)}</h2>
-<div class="wdk" dir="ltr"><div class="st3">${w.f.map((f,j)=>`<button class="sh" data-j="${j}" data-k="${f[0]}">${sheet(f[0],'<i class="py"></i>')}</button>`).join('')}</div></div>
-<div class="wkt"><div class="wxs">${w.f.map((f,j)=>`<div class="wex" data-j="${j}"><h3>${A(EF[f[0]][2],EF[f[0]][3])}</h3><p>${A(f[1],f[2])}</p><p class="mn">${A(f[3],f[4])}</p><div class="wac"><a class="btn" href="#contact" data-go="contact" data-bk data-ask="${f[0]}">${A(f[5],f[6])}</a><button class="wbt" data-ef="${f[0]}">${A('شاهد الفيلم','Watch the film')}<small>${secs(EF[f[0]][1])}</small></button><small class="fr0">${A('الفحص مجاني، ربع ساعة في القوز.','The inspection is free. 15 minutes in Al Quoz.')}</small></div></div>`).join('')}</div>
-<div class="wls${w.f.length>5?' fo':''}">${w.f.map((f,j)=>`<button data-j="${j}">${A(EF[f[0]][2],EF[f[0]][3])}</button>`).join('')}${w.f.length>5?`<button class="mor">${A(`كل الأفلام (${w.f.length})`,`All ${w.f.length} films`)}</button>`:''}</div></div></div></section>`).join('')}
-<section class="wkq wsp end" id="wq-shop" data-w="4"><div class="w1 wqg"><h2 tabindex="-1">${A('لا شيء هنا ينتهي الليلة.','Nothing here ends tonight.')}</h2>
-<div class="wdk" dir="ltr"><div class="st3"><button class="sh" data-j="0" data-k="shop">${sheet('shop','<i class="py"></i>')}</button></div></div>
-<div class="wkt"><p>${A('ورشتنا في دبي. لا عدّاد ولا فرصة أخيرة. ارجع إلى البيت، وفكّر، ثم تعال واسأل السؤال المحرج.','Our workshop in Dubai. There is no countdown and no last chance. Go home, sleep on it, then come and ask the awkward question.')}</p><div class="act"><a class="btn" href="#contact" data-go="contact" data-bk>${A('احجز الفحص المجاني','Book the free inspection')}</a><button class="wbt" data-ef="shop">${A('شاهد الفيلم','Watch the film')}<small>${secs(17)}</small></button></div>
+/* one sheet: a still of its own for every place on the page, and a clear layer over it that lifts */
+const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${im}.webp`)}" alt="" ${lz?'loading="lazy"':''} decoding="async" draggable="false"></span><span class="pf" aria-hidden="true"></span>${at||''}`;
+const wkC=(f,j,n)=>`<article class="cd" data-j="${j}"><button class="sh" data-ef="${f[0]}" aria-label="${A('شاهد: ','Watch: ')+A(EF[f[0]][2],EF[f[0]][3])}">${sheet(f[0],`<i class="py"></i><em>${secs(EF[f[0]][1])}</em>`)}</button><div class="ds"><h3>${A(EF[f[0]][2],EF[f[0]][3])}</h3><p>${A(f[1],f[2])}</p><a href="#contact" data-go="contact" data-bk data-ask="${f[0]}">${A(f[3],f[4])}</a></div></article>`;
+XV.work=()=>`<div class="wkx"><section class="wh0"><div class="w1"><h1 tabindex="-1">${A('شاهد الشغل قبل أن تسمع عنه.','See the work before you hear about it.')}</h1><p>${A(`${FN} فيلماً قصيراً من شغلنا. ابدأ بالسؤال الذي يهمك.`,`${FN} short films of our own work. Start with the question on your mind.`)}</p><button class="wbt all" data-ef="${WALL[0]}">${A('شاهدها واحداً بعد الآخر','Watch them one by one')}</button></div>
+<div class="hal" dir="ltr"><div class="hr3">${[...WQ.map((w,i)=>[w.q,'wq-'+w.id,w.f.length]),[['أين نعمل؟','Where do we work?'],'wq-shop',1]].map((o,i)=>`<button class="hpl" data-to="${o[1]}" data-i="${i}">${sheet('h'+i,`<b dir="auto">${A(...o[0])}<small>${nF(o[2])}</small></b>`,0)}</button>`).join('')}</div></div><div class="hn">${arw(-1)}${arw(1)}</div></section>
+${WQ.map((w,i)=>`<section class="wkq g-${w.id}${i%2?' pw':''}" id="wq-${w.id}" data-n="${w.f.length}"><div class="w1 gw"><div class="gh"><h2 tabindex="-1">${A(...w.q)}</h2><div class="nv"><span class="wct" aria-live="polite"><b>${nF(w.f.length)}</b><i dir="ltr">1 / ${w.f.length}</i></span>${arw(-1)}${arw(1)}</div></div>
+<div class="wrw">${arw(-1,'ov')}<div class="wrl" style="--rs:${Math.max(1,w.f.length-1)}">${w.f.map((f,j)=>wkC(f,j,w.f.length)).join('')}</div>${arw(1,'ov nx')}</div></div></section>`).join('')}
+<section class="wkq wsp end" id="wq-shop" data-n="1"><div class="w1 wqg"><h2 tabindex="-1">${A('لا شيء هنا ينتهي الليلة.','Nothing here ends tonight.')}</h2>
+<div class="wdk"><div class="wrl"><article class="cd" data-j="0"><button class="sh" data-ef="shop" aria-label="${A('شاهد: لا شيء هنا ينتهي الليلة','Watch: Nothing here ends tonight')}">${sheet('shop',`<i class="py"></i><em>${secs(EF.shop[1])}</em>`)}</button></article></div></div>
+<div class="wkt"><p>${A('ورشتنا في دبي. لا عدّاد ولا فرصة أخيرة. ارجع إلى البيت، وفكّر، ثم تعال واسأل السؤال المحرج.','Our workshop in Dubai. There is no countdown and no last chance. Go home, sleep on it, then come and ask the awkward question.')}</p><div class="act"><a class="btn" href="#contact" data-go="contact" data-bk>${A('احجز الفحص المجاني','Book the free inspection')}</a></div>
 <button class="alb" id="alb"><span class="ap" dir="ltr">${[4,9,0].map(i=>`<img src="${UR(`w/k_${WK[i][0]}.webp`)}" alt="" loading="lazy" decoding="async">`).join('')}</span><span><b>${A('ألبوم الصور','The photo album')}</b><small>${A(`${WK.length} صورة لسيارات حميناها`,`${WK.length} photos of cars we protected`)}</small></span></button></div></div>
-<p class="w1 mus">${A('الموسيقى:','Music:')} ${[...new Set([...WQ.flatMap(w=>w.f.map(f=>f[0])),'shop'].map(k=>EF[k][4]))].filter(m=>MUS[m]).map(m=>`<span dir="ltr"><a href="${MUS[m][2]}" target="_blank" rel="noopener">${MUS[m][0]}</a>, ${MUS[m][1]}.</span>`).join(' ')}</p></section></div>`;
+<p class="w1 mus">${A('بعض الأفلام صُوّرت على أكثر من سيارة.','Some films were shot on more than one car.')}<br>${A('الموسيقى:','Music:')} ${[...new Set(WALL.map(k=>EF[k][4]))].filter(m=>MUS[m]).map(m=>`<span dir="ltr"><a href="${MUS[m][2]}" target="_blank" rel="noopener">${MUS[m][0]}</a>, ${MUS[m][1]}.</span>`).join(' ')}</p></section></div>`;
 /* the album: every photo on one screen, a tap brings one close */
 const album=q=>{const d=document.createElement('dialog');d.className='pho alg';d.setAttribute('aria-label',A('ألبوم الصور','The photo album'));let i=-1;
  const grid=()=>{i=-1;d.innerHTML=`<div class="tp"><b>${A('سيارات حميناها','Cars we protected')}</b><button data-x>${A('إغلاق','Close')}</button></div><div class="gr">${WK.map((w,n)=>`<button data-ph="${n}"><img src="${UR(`w/k_${w[0]}.webp`)}" alt="" ${n>8?'loading="lazy"':''} decoding="async"><span dir="ltr">${w[1]}</span></button>`).join('')}</div>`},
@@ -1375,7 +1404,7 @@ const album=q=>{const d=document.createElement('dialog');d.className='pho alg';d
  let sx=0;d.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});d.addEventListener('touchend',e=>{if(i<0)return;const m=e.changedTouches[0].clientX-sx;if(Math.abs(m)>50)mv((m<0)===ltr()?1:-1)});
  document.body.append(d);d.showModal();d.onclose=()=>{d.remove();q.focus();popGo()}};
 /* depth: one number per sheet (its place in the pile) and one per pile (where it is on the screen) */
-let WKS=null;
+let WKS=null,WKG=null;
 const wkDrag=(el,onMove,onEnd)=>{let x0=0,y0=0,on=0,mv=0;el.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;on=1;mv=0});
  const M=e=>{if(!on)return;const dx=e.clientX-x0;if(!mv&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0)){mv=1;el.classList.add('dr')}if(mv)onMove(dx)},U=e=>{if(!on)return;on=0;if(mv){el.classList.toggle('dr',false);onEnd(e.type==='pointercancel'?0:e.clientX-x0)}};
  addEventListener('pointermove',M);addEventListener('pointerup',U);addEventListener('pointercancel',U);
@@ -1389,26 +1418,30 @@ XM.work=()=>{const root=$('.wkx'),dir=ltr()?1:-1,off=[],S=[];WKS&&WKS();
  setH(wide()?0:-2*step()*dir);hr.style.setProperty('--from',(wide()?-26:4*step())*dir+'deg');
  if(MO)hr.classList.add('in');hr.onanimationend=()=>hr.classList.remove('in');
  off.push(wkDrag(hal,dx=>{hr.style.setProperty('--a',lim(ha-dx*kd())+'deg')},dx=>{const s=step(),v=ha-dx*kd()-Math.sign(dx)*s*.3;setH(Math.round(v/s)*s)}));
- HP.forEach((p,i)=>{p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))setH((i-2)*dir*step())});p.onclick=()=>{const t=$('#'+p.dataset.to);t.scrollIntoView({behavior:MO?'smooth':'auto',block:'start'});$('h2',t).focus({preventScroll:true});popGo()}});
- /* the piles */
- $$('.wkq',root).forEach(w=>{const dk=$('.wdk',w),sh=$$('.sh',w),n=sh.length,rv=w.classList.contains('rv')?-1:1,o={w,dk,st:$('.st3',w),on:0,cur:0,vis:0};S.push(o);
-  const prev=b=>{sh.forEach((q,j)=>{const v=$('video',q);if(j!==o.cur||!b||!MO){if(v){v.pause();if(j!==o.cur)v.remove()}return}
-   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/${EF[q.dataset.k][0]}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})})};
-  const put=(c,lift)=>{o.cur=(c+n)%n;sh.forEach((q,j)=>{let d=(j-o.cur+n)%n;q.style.setProperty('--d',d);q.style.zIndex=n-d;q.classList.toggle('bk',d>3);q.classList.toggle('fr',d===0);q.classList.toggle('up',d===0&&!!lift);
-    if(d===0)q.dataset.ef=q.dataset.k;else delete q.dataset.ef;const t=A(EF[q.dataset.k][2],EF[q.dataset.k][3]);q.setAttribute('aria-label',d===0?A('شاهد: ','Watch: ')+t:A('أظهر: ','Show: ')+t);q.tabIndex=d===0?0:-1});
-   $$('.wex',w).forEach((x,j)=>{x.classList.toggle('on',j===o.cur);x.inert=j!==o.cur});$$('.wls [data-j]',w).forEach((x,j)=>x.setAttribute('aria-pressed',j===o.cur));if(o.vis)prev(1)};
-  o.see=v=>{if(v===o.vis)return;o.vis=v;if(v&&!o.on){o.on=1;sh.slice(0,4).forEach(q=>$('img',q).loading='eager');put(o.cur,1)}prev(v)};
-  put(0);
-  dk.addEventListener('click',e=>{const q=e.target.closest('.sh');if(!q||q.classList.contains('fr'))return;put(+q.dataset.j,1);popGo()});
-  $('.wls',w)?.addEventListener('click',e=>{if(e.target.closest('.mor')){e.currentTarget.classList.toggle('fo',false);$$('.wls [data-j]',w)[5]?.focus();return}const q=e.target.closest('[data-j]');if(!q)return;put(+q.dataset.j,1);popGo();const r=dk.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+r.height*.4)w.scrollIntoView({behavior:MO?'smooth':'auto',block:'start'})});
-  if(n>1)off.push(wkDrag(dk,dx=>o.st.style.setProperty('--dx',dx/dk.clientWidth),dx=>{o.st.style.setProperty('--dx',0);if(Math.abs(dx)>44)put(o.cur+(dx<0?1:-1),1)}));
-  o.rv=rv});
+ $('.hn',root).onclick=e=>{const m=e.target.closest('.ar');if(m)setH(Math.round(ha/step())*step()+m.dataset.m*dir*step())};
+ HP.forEach((p,i)=>{p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))setH((i-2)*dir*step())});p.onclick=()=>{const t=$('#'+p.dataset.to);t.scrollIntoView({behavior:MO?'smooth':'auto',block:'start'});$('h2',t).focus({preventScroll:true})}});
+ /* the groups: every film is on screen or one swipe away. place in the row drives the depth of each sheet */
+ $$('.wkq',root).forEach(w=>{const rl=$('.wrl',w),cd=$$('.cd',rl),sh=cd.map(c=>$('.sh',c)),n=cd.length,ct=$('.wct i',w),o={w,cur:-1,vis:0};S.push(o);
+  const max=()=>rl.scrollWidth-rl.clientWidth,fit=()=>max()<6,
+  prev=b=>sh.forEach((q,j)=>{const v=$('video',q);if(j!==o.cur||!b||!MO){if(v){v.pause();if(j!==o.cur)v.remove()}return}
+   const go=v||Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto',src:UR(`f/c-${q.dataset.ef}_p.mp4`)});if(!v){go.setAttribute('aria-hidden','true');go.setAttribute('playsinline','');go.oncanplay=()=>go.classList.add('on');$('.fc',q).append(go)}go.play().catch(()=>{})}),
+  put=(c,lift)=>{if(c===o.cur)return;o.cur=c;cd.forEach((q,j)=>{q.classList.toggle('fr',j===c);q.classList.toggle('up',j===c&&!!lift)});if(ct)ct.textContent=`${c+1} / ${n}`;if(o.vis)prev(1)},
+  dep=p=>cd.forEach((q,j)=>{const d=Math.max(-2,Math.min(2,j-p))*dir;q.style.setProperty('--d',d.toFixed(3));q.style.setProperty('--e',Math.abs(d).toFixed(3))}),
+  lay=l=>{const f=fit();rl.classList.toggle('wft',f);if(f){dep(Math.max(0,o.cur));if(o.cur<0)put(0,l)}else{const p=Math.abs(rl.scrollLeft)/max()*(n-1);dep(p);put(Math.round(p),l)}};
+  o.lay=lay;let q=0;rl.addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;lay(1)})}},{passive:true});
+  o.to=(j,b)=>{j=(j+n)%n;if(fit()){put(j,1);dep(j)}else rl.scrollTo({left:max()*j/Math.max(1,n-1)*dir,behavior:MO&&b!==0?'smooth':'auto'})};
+  w.addEventListener('click',e=>{const m=e.target.closest('.ar');if(m)o.to(o.cur+ +m.dataset.m)});
+  if(matchMedia('(hover:hover)').matches)cd.forEach((c,j)=>c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fit())o.to(j)}));
+  cd.forEach((c,j)=>c.addEventListener('focusin',()=>{if(j!==o.cur&&$(':focus-visible',c))o.to(j)}));
+  o.see=v=>{if(v===o.vis)return;o.vis=v;prev(v)};lay(0)});
+ /* the player hands back the film it stopped on */
+ WKG=k=>{const c=$(`.cd [data-ef="${k}"]`,root);if(!c)return;const o=S.find(o=>o.w.contains(c));o.to(+c.closest('.cd').dataset.j,0);c.scrollIntoView({block:'center',inline:'nearest'});c.focus({preventScroll:true})};
  $('#alb',root).onclick=e=>album(e.currentTarget);
  /* scroll turns the piles; positions are read once per frame, only transforms change */
- let tk=0;const fr=()=>{tk=0;if(!root.isConnected)return WKS&&WKS();const H=innerHeight;for(const o of S){const r=o.dk.getBoundingClientRect(),p=(r.top+r.height/2-H*.5)/H;o.see(p>-.62&&p<.55?1:0);if(MO&&p>-1.1&&p<1.1)o.st.style.setProperty('--p',Math.max(-1,Math.min(1,p)).toFixed(3))}
+ let tk=0;const fr=()=>{tk=0;if(!root.isConnected)return WKS&&WKS();const H=innerHeight;for(const o of S){const r=o.w.getBoundingClientRect();o.see(r.top<H*.62&&r.bottom>H*.38?1:0)}
   const h=hal.getBoundingClientRect();if(MO&&h.bottom>0)hr.style.setProperty('--w',Math.max(0,Math.min(1,scrollY/H)).toFixed(3))},sc=()=>{if(!tk){tk=1;requestAnimationFrame(fr)}};
- addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);
- WKS=()=>{removeEventListener('scroll',sc);removeEventListener('resize',sc);off.forEach(f=>f());WKS=null};fr()};
+ const rz=()=>{S.forEach(o=>o.lay(0));sc()};addEventListener('scroll',sc,{passive:true});addEventListener('resize',rz);
+ WKS=()=>{removeEventListener('scroll',sc);removeEventListener('resize',rz);off.forEach(f=>f());WKS=WKG=null};fr()};
 
 /* ===== the frame: menu, language, pages ===== */
 const NV=[['','اختبر سيارتك','Test your car'],['films','الأفلام','Films'],['heat','العزل الحراري','Heat film'],['work','أعمالنا','Our work'],['why','لماذا نحن','Why us'],['contact','تواصل معنا','Contact us']];
