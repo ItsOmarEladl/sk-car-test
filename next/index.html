@@ -401,6 +401,8 @@ dialog.pla::backdrop{background:#05090be6}
 .pf{position:absolute;inset:0;border-radius:4px;pointer-events:none;transform-origin:50% 0;background:linear-gradient(112deg,#ffffff0d 18%,#ffffff5c 34%,#ffffff14 42%,#ffffff0d 58%,#ffffff40 66%,#ffffff0a 74%),#bfe4f014;box-shadow:inset 0 0 0 1px #ffffff52,inset 3px 0 0 #bfe4f040}
 .fr.up .pf{animation:lift 1.35s .12s cubic-bezier(.5,.05,.2,1) both}@keyframes lift{0%{transform:perspective(900px);opacity:1}45%{transform:perspective(900px) translateZ(20px) rotateX(20deg) rotateZ(-2deg);opacity:1}100%{transform:perspective(900px) translate3d(0,-16%,90px) rotateX(82deg) rotateZ(-7deg);opacity:0}}
 .py{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:4px;background:#f3f1ec;transition:transform .16s}.py:after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:9px solid transparent;border-left:15px solid #c00030;border-right:0;transform:translateX(2px)}.sh:active .py{transform:scale(.94)}
+/* the New Year piece */
+.ny{background:radial-gradient(90% 70% at 50% 40%,#4a0a18,#1b060b 78%)!important}.ny .nyr{margin-top:14px;font-size:22px;color:var(--ch)}.ny .btn{background:#f3f1ec;color:#8f0024}
 /* its explanation */
 .wkt p{margin-top:10px;font-size:18px;line-height:1.5;max-width:31em}[lang=ar] .wkt p{line-height:1.7}.wkt .mn{color:var(--ch)}.pw .wkt .mn{color:#7a5200}
 .wac,.wkx .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px}.wbt{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 20px;border-radius:4px;box-shadow:inset 0 0 0 1.5px currentColor;font-size:17px;font-weight:500;transition:transform .14s}.wbt:active{transform:scale(.97)}.wbt small{font-size:15px;font-weight:400;opacity:.8}.wkx .lk{display:inline-flex;align-items:center;min-height:48px;color:inherit;text-underline-offset:5px;font-size:17px}
@@ -419,8 +421,8 @@ dialog.pla::backdrop{background:#05090be6}
 .gw{display:grid;gap:34px}.gh{flex-direction:row;justify-content:space-between;align-items:end}
 .g-under{--ry:-13deg}.g-under .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-under .gh,.g-after .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-under .cd{width:calc((100% - 56px)/3)}.g-under .sh{aspect-ratio:1/1.5}
 .g-hands .wrl{display:grid;grid-template-columns:1.18fr 1fr;gap:26px 60px;overflow:visible}.g-hands .cd{width:auto;display:grid;grid-template-columns:44% 1fr;gap:26px;align-items:center}.g-hands .cd:first-child{grid-row:1/span var(--rs,3);display:block;align-self:start;position:sticky;top:96px}.g-hands .cd:not(:first-child) .ds{padding:0}.g-hands .cd:first-child h3{font-size:32px}.g-hands{--ry:-3deg;--tz:-10px}
-.g-life .wrl{--gp:22px}.g-life .cd{width:calc((100% - 88px)/5)}.g-life .cd:nth-child(even){padding-top:52px}.g-life .ds h3{font-size:20px}.g-life .ds p,.g-life .ds a{font-size:17px}
-.g-paper .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-paper .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-paper .cd{width:calc((100% - 56px)/3)}.g-paper .sh{aspect-ratio:1/1.4}.g-paper{--ry:-8deg;--tz:-24px}.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after .cd:first-child:nth-last-child(odd){grid-column:1/-1}.g-after .cd:first-child:nth-last-child(odd) .sh{aspect-ratio:2/1}.g-after .cd:first-child:nth-last-child(6),.g-after .cd:first-child:nth-last-child(6)~.cd:last-child{grid-column:1/-1}.g-after .cd:first-child:nth-last-child(6) .sh,.g-after .cd:first-child:nth-last-child(6)~.cd:last-child .sh{aspect-ratio:2/1}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
+.g-life .wrl{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 26px;overflow:visible}.g-life .cd{width:auto}.g-life .cd:nth-child(even){padding-top:52px}.g-life .ds h3{font-size:20px}.g-life .ds p,.g-life .ds a{font-size:17px}
+.g-paper .gw{grid-template-columns:.62fr 2fr;gap:70px}.g-paper .gh{flex-direction:column;align-items:start;justify-content:start;gap:26px;position:sticky;top:130px;align-self:start}.g-paper .wrl{display:grid;grid-template-columns:repeat(6,1fr);gap:44px 28px;overflow:visible}.g-paper .cd{width:auto;grid-column:span 2}.g-paper .sh{aspect-ratio:1/1.3}.g-paper .cd:nth-child(n+4){grid-column:span 3}.g-paper .cd:nth-child(n+4) .sh{aspect-ratio:1/.92}.g-paper{--ry:-8deg;--tz:-24px}.g-after .gw{grid-template-columns:2fr .62fr;gap:70px}.g-after .gh{order:2}.g-after .wrl{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;overflow:visible}.g-after .cd{width:auto}.g-after .cd:first-child:nth-last-child(odd){grid-column:1/-1}.g-after .cd:first-child:nth-last-child(odd) .sh{aspect-ratio:2/1}.g-after .cd:first-child:nth-last-child(6),.g-after .cd:first-child:nth-last-child(6)~.cd:last-child{grid-column:1/-1}.g-after .cd:first-child:nth-last-child(6) .sh,.g-after .cd:first-child:nth-last-child(6)~.cd:last-child .sh{aspect-ratio:2/1}.g-after{--rt:.84;--ry:-5deg;--tz:-16px}
 .ap{width:158px;height:110px}.ap img{width:140px;height:100px}.alg .gr{grid-template-columns:repeat(6,1fr);gap:6px;padding:0 48px 40px}.alg .gr span{font-size:14px;padding:26px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.hr3,.wft .sh{transition:none}.hr3.in{animation:none}.fr.up .pf{animation:none;opacity:0}}
 .pla:has(.clo) video{height:min(70svh,calc(92vw*16/9))}
@@ -1394,7 +1396,7 @@ for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
 ['late','late',18,'هل فات الوقت على سيارتي؟','Is it too late for mine?'],
-['minute','minute',60,'الرجل الذي لا يترك أثراً','The man who leaves no trace',3],
+['minute','minute2',60,'الرجل الذي لا يترك أثراً','The man who leaves no trace',3],
 ['hand','hands',21,'أفضل شغله لن تراه','You will never see his best work'],
 ['quiet','quiet',18,'ثانية لا يتكلم فيها أحد','For this second nobody talks'],
 ['patient','patient',18,'المريض مستيقظ','The patient is awake'],
@@ -1407,7 +1409,7 @@ for(const[k,f,s,a,e,m=1]of[
 ['sea','sea',18,'أسوأ موقف في العالم','The worst parking spot in the world'],
 ['notyou','notyou',20,'هذا الفيلم ليس لك','This film isn’t for you',4],
 ['super','super',24,'ليست سيارة خارقة','It’s not a supercar',5],
-['question','question',22,'اسأل السؤال المزعج','Ask the annoying question',6],
+['question','question2',22,'اسأل السؤال المزعج','Ask the annoying question',6],
 ['look','look',20,'ثم تلتفت إليها','And then you look back',3],
 ['ask','askfilm2',22,'اسأل فيلمك من أين جاء','Ask your film where it’s from'],
 ['bad','badnews',25,'الخبر السيئ أولاً','Bad news first',2],
@@ -1415,6 +1417,14 @@ for(const[k,f,s,a,e,m=1]of[
 ['matte','both',18,'هي قالت لامع، وهو قال مطفي','She said gloss. He said matte'],
 ['black','black',18,'الأسود لا يخفي سراً','Black can’t keep a secret'],
 ['buyer','buyer',18,'يوماً ما سينحني شخص غريب هنا','One day a stranger will kneel here'],
+['water','water',24,'الفيلم يطفو فوق الماء','The film is floating',5],
+['three','three',20,'ثلاثة أسئلة لأي محل أفلام','Three questions for any film shop',4],
+['week','week',22,'اترك الدلو','Put the bucket down',6],
+['newcar','newcar',22,'سيارة جديدة، والطريق لا يعرف','You won’t even eat in it'],
+['inside','inside',20,'المسها. نعم، المسها','Touch it. Go on',3],
+['park','park',25,'لم يكن الطريق السريع','It was the car park',2],
+['free','free',22,'أعطنا 15 دقيقة','Give us fifteen minutes'],
+['santa','santa',29,'ماذا في الكيس؟','So what’s in the bag?',0],
 ['shop','tonight',17,'لا شيء هنا ينتهي الليلة','Nothing here ends tonight']])EF[k]=['n-'+f,s,a,e,m];
 /* four questions a customer asks; each film sits under the one it answers.
    one row = film, what it is about in one breath, where to go next. a new film is one more row */
@@ -1426,6 +1436,7 @@ const WQ=[
 {id:'hands',q:['كيف يُركّب الفيلم؟','How does the film go on?'],f:[
  ['minute','دقيقة مع اليد التي تركّب الفيلم. إذا لاحظت شغلها، فقد أخطأت.','One minute with the hands that fit the film. If you notice the work, it failed.','أريده أن يعمل على سيارتي','I want him on my car'],
  ['quiet','فريق واحد على Deepal G318. السيارة الكاملة تأخذ من يومين إلى 3 أيام.','One team on a Deepal G318. A full car takes 2 to 3 days.','أختار يوماً لسيارتي','Pick a day for my car'],
+ ['water','MG 7 خضراء، ماء وفقاقيع في كل مكان. لا بد أن يبدو الأمر خطأ أولاً، ثم تأتي اليد.','A dark green MG 7, water and bubbles everywhere. It has to look wrong before it looks like nothing.','اشرحوا لي الخطوات','Explain the steps to me'],
  ['super','Nissan Qashqai بيضاء. القفازات نفسها، والماء نفسه، والاهتمام نفسه.','A white Nissan Qashqai. Same gloves, same water, same attention.','أسأل عن سيارتي، مهما كانت','Ask about my car, any car'],
  ['patient','التركيب كأنه عملية: قفازات، وماء، ثم جلد جديد.','The fitting, told like an operation: gloves, water, new skin.','أروني كيف تعملون','Show me how you work'],
  ['parts','Leopard 8 في ورشتنا. المقبض والمرآة والمصباح في مكانها، ونحن نعمل حولها.','A Leopard 8 in our workshop. Handle, mirror and headlight stay on, and we work around them.','أريد أن أحضر التركيب','I want to watch the fitting'],
@@ -1433,9 +1444,12 @@ const WQ=[
  ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. عندما تزورنا، انظر إلى الزوايا أولاً.','Water, then the film, then the hand that hides the edge. When you visit, look at the corners first.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself']]},
 {id:'life',q:['أين تعيش سيارتك؟','Where does your car live?'],f:[
  ['desert','Prado عليها فيلمنا. الرمل يصل إلى الفيلم قبل الصبغ.','A Prado with our film on it. The sand reaches the film before the paint.','ماذا تحتاج سيارتي للصحراء؟','What does my car need for the desert?'],
+ ['park','مشبك حزام، أو حقيبة كتف. الفيلم يأخذ الخدوش الخفيفة، لا الصدمات.','A belt buckle, a shoulder bag. Film takes the light scratches, not the dents.','أقول لكم أين أوقف سيارتي','Let me tell you where I park'],
  ['photo','الكل يتصوّر مع Urus، ثم يستند عليها أحدهم.','Everyone takes a photo with the Urus. Then someone leans on her.','أي أجزاء أحمي أولاً؟','Which parts should I cover first?'],
  ['belt','المقود حار والكرسي محجوز. هذا عزل للزجاج، لا للصبغ.','The wheel is hot and the seat is taken. This one is heat film for the glass, not the paint.','أي درجة تناسب سيارتي؟','Which shade suits my car?'],
  ['night','الساعة 2 ليلاً. GMC، ونظرة أخيرة قبل النوم.','2 AM. A GMC, and one last look before bed.','انظروا إلى سيارتي معي','Look at my car with me'],
+ ['newcar','توقفها بعيداً، وتغلق الباب بهدوء. الطريق لا يعرف ذلك. الفيلم يأتي قبل أول أثر.','You park far away and close the door gently. The road doesn’t know that. Film goes on before the first mark.','سأستلم سيارة جديدة','I’m getting a new car'],
+ ['inside','الشاشة والأجزاء السوداء اللامعة، ما تلمسه يدك كل يوم. نحمي الداخل أيضاً.','The screen and the black trim, the parts your hands touch every day. We protect the inside too.','ماذا تحمون من الداخل؟','What can you protect inside?'],
  ['sea','ملح وموج، ولا مكان للوقوف. نعم، نحمي القوارب أيضاً.','Salt, waves and nowhere to park. Yes, we protect boats too.','أسأل عن قاربي','Ask about my boat']]},
 {id:'after',q:['كيف ستبدو بعدها؟','How will it look after?'],f:[
  ['notyou','Porsche سوداء عليها فيلمنا. إذا كنت لا تنظر إلى سيارتك بعد أن تقفلها، فلا تشاهده.','A black Porsche with our film on it. If you never look back at your car, skip this one.','أروني الفيلم على سيارة حقيقية','Show me the film on a real car'],
@@ -1443,12 +1457,15 @@ const WQ=[
  ['matte','Maserati لامعة وHaval مطفية. أمسك الاثنين قبل أن تختار.','A gloss Maserati and a matte Haval. Hold the two before you decide.','أمسك اللامع والمطفي بيدي','Hold gloss and matte in my hand'],
  ['black','Peugeot سوداء، وكل ما يظهر على الأسود بعد كل غسلة.','A black Peugeot, and everything that black shows after every wash.','افحصوا سيارتي تحت الضوء','Check my car under the light'],
  ['buyer','مشترٍ يبحث عن خدش واحد بضوء هاتفه. وضمانك ينتقل إلى المالك الجديد.','A buyer with a phone light, looking for one scratch. Your warranty moves to the new owner.','أروني ورقة الضمان','Show me the warranty paper'],
+ ['week','استلمتها اليوم وتريد أن تغسلها؟ انتظر أسبوعاً واحداً، ثم اغسلها باليد.','You just got it back and you want to wash it. Wait one week, then wash it by hand.','كيف أعتني بها بعد التركيب؟','How do I look after it?'],
  ['look','IM LS7 بيضاء. توقفها، وتمشي، ثم تلتفت لتراها. كل مرة.','A white IM LS7. You park it, you walk away, and you turn around. Every time.','أحمي سيارتي أيضاً','Protect mine too']]},
 {id:'paper',q:['ماذا أسأل قبل أن أدفع؟','What should I ask before I pay?'],f:[
  ['question','Renault زرقاء، والسؤال الذي كدت لا تسأله. الآن أفضل من بعد التركيب.','A blue Renault, and the question you almost kept quiet. Better now than after.','أسأل سؤالي وجهاً لوجه','Ask mine face to face'],
+ ['three','من أين الفيلم؟ هل الضمان مكتوب؟ من يراجع الشغل؟ اسألنا نحن أيضاً.','Where is the film from? Is the warranty on paper? Who checks the work? Ask us all three.','عندي ثلاثة أسئلة لكم','I have three questions for you'],
+ ['free','ننظر إلى الصبغ ونكتب ما نراه. وإذا لم تكن تحتاج إلى فيلم، نقول لك ذلك.','We look at the paint and write down what we see. If you don’t need film, we’ll say that too.','أريد الفحص المجاني','I want the free inspection'],
  ['ask','فيلمنا من اليابان، وله شهادة منشأ. اطلبها قبل أن تقرر.','Our film comes from Japan and has a certificate of origin. Ask for it before you decide.','أروني شهادة المنشأ','Show me the certificate of origin'],
  ['bad','ما لا يغطيه الضمان أولاً، ثم ما يغطيه. اقرأه قبل أن تدفع.','What our warranty won’t cover, before what it will. Read it before you pay.','أروني الضمان أولاً','Show me the warranty first']]}];
-const WALL=[...WQ.flatMap(w=>w.f.map(f=>f[0])),'shop'],EFC={...Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[3],f[4]]]))),shop:['احجز الفحص المجاني','Book the free inspection']},askL=()=>C.ask&&C.ask!=='shop'&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WALL.length;
+const WALL=[...WQ.flatMap(w=>w.f.map(f=>f[0])),'santa','shop'],EFC={...Object.fromEntries(WQ.flatMap(w=>w.f.map(f=>[f[0],[f[3],f[4]]]))),santa:['احجز الفحص المجاني','Book the free inspection'],shop:['احجز الفحص المجاني','Book the free inspection']},askL=()=>C.ask&&C.ask!=='shop'&&C.ask!=='santa'&&EFC[C.ask]?A(...EFC[C.ask]):'',FN=WALL.length;
 const nF=n=>A(n===1?'فيلم واحد':n===2?'فيلمان':n<11?`${n} أفلام`:`${n} فيلماً`,n===1?'1 film':`${n} films`);
 /* one arrow, turned by the reading direction */
 const arw=(m,c='')=>`<button class="ar ${c}" data-m="${m}" aria-label="${m<0?A('الفيلم السابق','Previous film'):A('الفيلم التالي','Next film')}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"${(m>0)===ltr()?'':' style="transform:scaleX(-1)"'}><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
@@ -1458,6 +1475,9 @@ const sheet=(im,at,lz=1)=>`<span class="fc"><img src="${UR(`f/c-${PV[im]||im}.we
 const wkC=(f,j,n)=>`<article class="cd" data-j="${j}"><button class="sh" data-ef="${f[0]}" aria-label="${A('شاهد: ','Watch: ')+A(EF[f[0]][2],EF[f[0]][3])}">${sheet(f[0],`<i class="py"></i><em>${secs(EF[f[0]][1])}</em>`)}</button><div class="ds"><h3>${A(EF[f[0]][2],EF[f[0]][3])}</h3><p>${A(f[1],f[2])}</p><a href="#contact" data-go="contact" data-bk data-ask="${f[0]}">${A(f[3],f[4])}</a></div></article>`;
 XV.work=()=>`<div class="wkx"><section class="wh0"><div class="w1"><h1 tabindex="-1">${A('شاهد الشغل قبل أن تسمع عنه.','See the work before you hear about it.')}</h1><p>${A(`${FN} فيلماً قصيراً من شغلنا. ابدأ بالسؤال الذي يهمك.`,`${FN} short films of our own work. Start with the question on your mind.`)}</p><button class="wbt all" data-ef="${WALL[0]}">${A('شاهدها واحداً بعد الآخر','Watch them one by one')}</button></div>
 <div class="hal" dir="ltr"><div class="hr3">${[...WQ.map((w,i)=>[w.q,'wq-'+w.id,w.f.length]),[['أين نعمل؟','Where do we work?'],'wq-shop',1]].map((o,i)=>`<button class="hpl" data-to="${o[1]}" data-i="${i}">${sheet('h'+[0,1,2,3,6,4][i],`<b dir="auto">${A(...o[0])}<small>${nF(o[2])}</small></b>`,0)}</button>`).join('')}</div></div><div class="hn">${arw(-1)}${arw(1)}</div></section>
+${/* the New Year piece: take this one section and 'santa' in WALL out when the season ends */''}<section class="wkq wsp ny" id="wq-ny" data-n="1"><div class="w1 wqg"><h2 tabindex="-1">${A('ماذا في الكيس؟','So what’s in the bag?')}</h2>
+<div class="wdk"><div class="wrl"><article class="cd" data-j="0"><button class="sh" data-ef="santa" aria-label="${A('شاهد: ماذا في الكيس؟','Watch: So what’s in the bag?')}">${sheet('santa',`<i class="py"></i><em>${secs(EF.santa[1])}</em>`)}</button></article></div></div>
+<div class="wkt"><p>${A('سانتا جاء إلى ورشتنا هذا العام. الهدية ليست لك، بل لسيارتك.','Santa came to our workshop this year. The gift isn’t for you. It’s for your car.')}</p><p class="nyr">${A('سنة جديدة سعيدة 2027','Happy New Year 2027')}</p><div class="act"><a class="btn" href="#contact" data-go="contact" data-bk>${A('احجز الفحص المجاني','Book the free inspection')}</a></div></div></div></section>
 ${WQ.map((w,i)=>`<section class="wkq g-${w.id}${i%2?' pw':''}" id="wq-${w.id}" data-n="${w.f.length}"><div class="w1 gw"><div class="gh"><h2 tabindex="-1">${A(...w.q)}</h2><div class="nv"><span class="wct" aria-live="polite"><b>${nF(w.f.length)}</b><i dir="ltr">1 / ${w.f.length}</i></span>${arw(-1)}${arw(1)}</div></div>
 <div class="wrw">${arw(-1,'ov')}<div class="wrl" style="--rs:${Math.max(1,w.f.length-1)}">${w.f.map((f,j)=>wkC(f,j,w.f.length)).join('')}</div>${arw(1,'ov nx')}</div></div></section>`).join('')}
 <section class="wkq wsp end" id="wq-shop" data-n="1"><div class="w1 wqg"><h2 tabindex="-1">${A('لا شيء هنا ينتهي الليلة.','Nothing here ends tonight.')}</h2>
