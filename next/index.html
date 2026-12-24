@@ -1332,7 +1332,8 @@ XV.contact=()=>{const d=dxNow();return`<div class="rm"><section class="ct2"><div
 /* ===== our work: the films themselves, standing in space, each with its explanation ===== */
 /* new films, with music and words on screen, in place of the ones that spoke */
 /* music by number; a film names its track in the last field */
-const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete']};
+const MUS={1:['“World of Concrete” by Tricky Diesel','CC BY 3.0, edited','https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/World_of_Concrete'],
+2:['“Nothing Like Captain Crunch” by Broke For Free','CC BY 3.0, edited','https://creativecommons.org/licenses/by/3.0/']};
 for(const[k,f,s,a,e,m=1]of[
 ['alfa','alfa',30,'كان يظن أنها محمية','It was meant to be protected'],
 ['scratch','scratch',18,'الخدوش تخرج مع الفيلم','The scratches leave with the film'],
@@ -1341,6 +1342,7 @@ for(const[k,f,s,a,e,m=1]of[
 ['quiet','quiet',18,'ثانية لا يتكلم فيها أحد','For this second nobody talks'],
 ['patient','patient',18,'المريض مستيقظ','The patient is awake'],
 ['parts','parts',18,'عُدّ القطع على الأرض','Count the parts on the floor'],
+['yes','yes',36,'ثلاثة يقولون نعم','Three yeses',2],
 ['desert','desert',17,'الصحراء توقّع على كل شيء','The desert signs everything'],
 ['photo','photo',18,'الكل يريد صورة معها','Everyone wants a photo with her'],
 ['belt','august',18,'أحد كان يجلس في سيارتك','Someone’s been sitting in your car'],
@@ -1362,7 +1364,8 @@ const WQ=[
  ['hand','ماء، ثم الفيلم، ثم اليد التي تخفي الحافة. عندما تزورنا، انظر إلى الزوايا أولاً.','Water, then the film, then the hand that hides the edge. When you visit, look at the corners first.','أريد أن أرى الزوايا بنفسي','I want to see the corners myself'],
  ['quiet','فريق واحد على Deepal G318. السيارة الكاملة تأخذ من يومين إلى 3 أيام.','One team on a Deepal G318. A full car takes 2 to 3 days.','أختار يوماً لسيارتي','Pick a day for my car'],
  ['patient','التركيب كأنه عملية: قفازات، وماء، ثم جلد جديد.','The fitting, told like an operation: gloves, water, new skin.','أروني كيف تعملون','Show me how you work'],
- ['parts','Leopard 8 في ورشتنا. المقبض والمرآة والمصباح في مكانها، ونحن نعمل حولها.','A Leopard 8 in our workshop. Handle, mirror and headlight stay on, and we work around them.','أريد أن أحضر التركيب','I want to watch the fitting']]},
+ ['parts','Leopard 8 في ورشتنا. المقبض والمرآة والمصباح في مكانها، ونحن نعمل حولها.','A Leopard 8 in our workshop. Handle, mirror and headlight stay on, and we work around them.','أريد أن أحضر التركيب','I want to watch the fitting'],
+ ['yes','سيارتك جاهزة، لكن ثلاثة يقولون نعم قبل أن تستلمها. الأخير هو أنت.','Your car is finished, but three people say yes before you drive it. The last one is you.','أريد أن أفحصها قبل أن أوقّع','I want to check it before I sign']]},
 {id:'life',q:['أين تعيش سيارتك؟','Where does your car live?'],f:[
  ['desert','Prado عليها فيلمنا. الرمل يصل إلى الفيلم قبل الصبغ.','A Prado with our film on it. The sand reaches the film before the paint.','ماذا تحتاج سيارتي للصحراء؟','What does my car need for the desert?'],
  ['photo','الكل يتصوّر مع Urus، ثم يستند عليها أحدهم.','Everyone takes a photo with the Urus. Then someone leans on her.','أي أجزاء أحمي أولاً؟','Which parts should I cover first?'],
