@@ -29,7 +29,7 @@ const steps=async(sz,lang,car,R,name,stop,f=n=>audit(`${lang} ${sz} ${name} ${n}
    await tap('#nx',2600)}
   else if(s==='flex'){await A('flex?');await tap('#nx',3600);await A('flex');await tap('#nx',2600)}
   else if(s==='open'){await A('open?');await tap('#nx',4200);await A('open');await tap('#nx',2600)}
-  else if(s==='pick'){await A('pick');if(D.querySelector('#up')){await tap('#up',3000);const n=D.querySelectorAll('.dft [data-t]').length;for(let k=0;k<n;k++){await tap(`.dft [data-t="${k}"]`,k?3400:3000);await A('level up '+k)}await tap('#st',2600)}else await tap('[data-f]',2200);if(S()==='pick'&&D.querySelector('.two2'))await tap('[data-f]',2200)}
+  else if(s==='pick'){await A('pick');if(D.querySelector('#up')){await tap('#up',3000);const n=D.querySelectorAll('.dft [data-t]').length;for(let k=0;k<n;k++){await tap(`.dft [data-t="${k}"]`,k?3400:3000);await A('level up '+k)}await tap('#st',1700)}else await tap('[data-f]',1700);await A('picked');await W(4200)}
   else if(s==='roll'){await A('roll');await tap('#nx',4800);await A('roll paper');await tap('#nx',2600)}
   else break}
  await W(900);await A('plan');for(let y=0;y<D.documentElement.scrollHeight;y+=V.innerHeight*.8){V.scrollTo(0,y);await W(120)}await W(600);await A('plan down')};
