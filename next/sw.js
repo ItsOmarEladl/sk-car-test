@@ -3,7 +3,8 @@
  * Page: newest from the internet, the kept copy if the line is slow or gone. Pictures, cars and code: the kept copy first.
  * Films are never kept, they are too big.
  */
-const STORE = 'sk-keep-1', SLOW = 3500, FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const HOME = self.registration.scope, ROOT = new URL(HOME).pathname; /* the main address and the trial copy each keep their own */
+const MINE = ROOT === '/' ? 'sk-keep-main-' : 'sk-keep-next-', STORE = MINE + '1', SLOW = 3500, FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const still = u => u.origin === location.origin && /^\/(a|b|c|g|m)\/.+\.(js|css|webp|svg|png|jpg|json)$/.test(u.pathname);
 let drill = false; /* a check can switch the internet off for this worker, to see what is left */
 
@@ -20,7 +21,6 @@ const whole = async (id, r) => {
   for (const q of await c.keys()) if (/^\/a\/app\./.test(new URL(q.url).pathname) && !code.includes(q.url)) await c.delete(q);
 };
 
-const HOME = location.origin + '/next/'; /* both addresses of the page are one kept copy */
 const page = async (q, e) => {
   let copy; const fresh = net(q).then(r => { if (r.ok) copy = r.clone(); return r; });
   e.waitUntil(fresh.then(() => copy && whole(HOME, copy)).catch(() => {}));
@@ -30,10 +30,10 @@ const page = async (q, e) => {
 const file = async q => await caches.match(q) || net(q).then(r => keep(q, r)).catch(async e => { const old = await caches.match(q, { ignoreSearch: true }); if (old) return old; throw e; });
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('sk-keep-') && k !== STORE) await caches.delete(k); await self.clients.claim(); })()));
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if ((k.startsWith(MINE) || k === 'sk-keep-1') && k !== STORE) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET') return; if (q.headers.has('range')) { if (drill) e.respondWith(Response.error()); return; }
-  if (q.mode === 'navigate') { if (u.pathname === '/next/' || u.pathname === '/next/index.html') e.respondWith(page(q, e)); return; }
+  if (q.mode === 'navigate') { if (u.pathname === ROOT || u.pathname === ROOT + 'index.html') e.respondWith(page(q, e)); return; }
   if (still(u) || FONTS.includes(u.hostname)) e.respondWith(file(q));
   else if (drill) e.respondWith(Response.error());
 });
