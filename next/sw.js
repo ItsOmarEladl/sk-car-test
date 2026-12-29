@@ -24,9 +24,10 @@ const file = async q => await caches.match(q) || net(q).then(r => keep(q, r)).ca
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('sk-keep-') && k !== STORE) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
-  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || q.headers.has('range')) return;
+  const q = e.request, u = new URL(q.url); if (q.method !== 'GET') return; if (q.headers.has('range')) { if (drill) e.respondWith(Response.error()); return; }
   if (q.mode === 'navigate') { if (u.pathname === '/next/' || u.pathname === '/next/index.html') e.respondWith(page(q)); return; }
   if (still(u) || FONTS.includes(u.hostname)) e.respondWith(file(q));
+  else if (drill) e.respondWith(Response.error());
 });
 self.addEventListener('message', e => {
   const m = e.data || {}; if (m.sk === 'drill') { drill = !!m.on; return; } if (m.sk !== 'keep' || !Array.isArray(m.urls)) return;
