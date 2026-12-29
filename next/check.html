@@ -18,12 +18,14 @@ const audit=(name,lang)=>{const bad=[],H=V.innerHeight,X=V.innerWidth;
 const tap=async(s,t=900)=>{const t0=Date.now();let e;while(!(e=typeof s==='string'?D.querySelector(s):s())||e.disabled||!e.offsetParent){if(Date.now()-t0>9000){say('   NOT FOUND '+s);return 0}await W(60)}e.click();await W(t);return 1};
 const pages=['','films','heat','work','why','contact','film-ug','film-st','film-sp','film-pp','film-mt','film-co','film-wi','film-ce'];
 /* the test, press by press. It reads the page, so it walks the old order and the four scenes alike */
-const steps=async(sz,lang,car,R,name,stop,f=n=>audit(`${lang} ${sz} ${name} ${n}`,lang),hold)=>{await open(sz,lang);const A=async n=>{if(stop===n)throw 'stop';f(n);if(hold){document.title='AT '+n;await new Promise(r=>{const k=e=>{if(e.key!=='F8')return;for(const w of[window,V])w.removeEventListener('keydown',k,true);r()};for(const w of[window,V])w.addEventListener('keydown',k,true)});document.title='...'}},S=()=>D.querySelector('.lab')?.dataset.s,want={road:R.road,sun:R.sun,wash:R.wash,next:R.y,look:R.fin};
+let go1=0;const P1=new URLSearchParams(location.search);
+const steps=async(sz,lang,car,R,name,stop,f=n=>audit(`${lang} ${sz} ${name} ${n}`,lang),hold)=>{await open(sz,lang);const A=async n=>{if(stop===n)throw 'stop';f(n);if(hold&&(go1=go1||!P1.get('at')||n.startsWith(P1.get('at')))){document.title='AT '+n;await new Promise(r=>{const k=e=>{if(e.key!=='F8')return;for(const w of[window,V])w.removeEventListener('keydown',k,true);r()};for(const w of[window,V])w.addEventListener('keydown',k,true)});document.title='...'}},S=()=>D.querySelector('.lab')?.dataset.s,want={road:R.road,sun:R.sun,wash:R.wash,next:R.y,look:R.fin};
  if(stop==='cold')throw 'stop';await W(2600);await A('home');await tap(()=>[...D.querySelectorAll('[data-pk]')].find(b=>b.dataset.pk===car),2000);await A('colour?');await tap(`[data-c="${R.c}"]`,1600);await A('colour');await tap('#cn',2600);
- for(let i=0;i<9;i++){const s=S();if(!s||s==='plan'||D.querySelector('.pln2'))break;
+ for(let i=0;i<11;i++){const s=S();if(!s||s==='plan'||D.querySelector('.pln2'))break;
   if(want[s]!==undefined){await A(s+'?');await tap(`[data-o="${want[s]}"]`,s==='sun'?4200:3400);await A(s);if(D.querySelector('#wy')){await tap('#wy',2600);await A(s+' why');await tap('#wy',500)}
    if(D.querySelector('.hdl.peel')){await tap('#nx',4200);await A('peel theirs');await tap('#nx',2400);await A('peel ours?');await tap('#nx',4600);await A('peel ours')}
    await tap('#nx',2600)}
+  else if(s==='flex'){await A('flex?');await tap('#nx',3600);await A('flex');await tap('#nx',2600)}
   else if(s==='open'){await A('open?');await tap('#nx',4200);await A('open');await tap('#nx',2600)}
   else if(s==='pick'){await A('pick');if(D.querySelector('#up')){await tap('#up',3000);const n=D.querySelectorAll('.dft [data-t]').length;for(let k=0;k<n;k++){await tap(`.dft [data-t="${k}"]`,k?3400:3000);await A('level up '+k)}await tap('#st',2600)}else await tap('[data-f]',2200);if(S()==='pick'&&D.querySelector('.two2'))await tap('[data-f]',2200)}
   else if(s==='roll'){await A('roll');await tap('#nx',4800);await A('roll paper');await tap('#nx',2600)}
